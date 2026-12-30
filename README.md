@@ -38,6 +38,7 @@ and asset it uses is openly licensed (listed below).
 | `training/record_results.py` | Copies result files into a dated `training/results/` folder with `env.json` |
 | `training/requirements.in`, `requirements-win64.lock`, `conda-win64.lock` | The pinned environment |
 | `scripts/fetch_training_assets.py` | The only network step: pinned weights and data into `assets/` |
+| `kinematics/so101.py`, `docs/so101-kinematics.md`, `tests/test_so101_kinematics.py` | SO-101 forward kinematics and gripper-facing-down inverse kinematics: how a gripper-position action (x, y, z) becomes joint angles for the SO-101 setting |
 | `training/results/` | Recorded results (JSON) and `RESULTS.md` |
 
 `assets/` (weights and data) and `runs/` (checkpoints and logs) are written by
