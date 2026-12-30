@@ -1,0 +1,97 @@
+# The shared NTUST manipulation protocol on Meta-World, as run on the Obuda side.
+#
+# Source of the method: NTUST's Metaworld_training README and results/configs.csv
+# (github.com/Omamibebeom/Metaworld_training), reimplemented here; their repository
+# has no licence, so nothing is copied from it. Every deviation from it is listed
+# under `deviations` at the bottom and explained in README.md.
+#
+# Everything a run does is read from this file by training/metaworld/*.py: change
+# the protocol here, never with extra command-line flags.
+
+dataset:
+  source_repo: lerobot/metaworld_mt50        # Apache-2.0, LeRobot dataset v3.0
+  source_revision: b46a1c185a2368660650a82ac5a5083a56722f48
+  fetch_entry: metaworld_mt50                # scripts/fetch_training_assets.py
+  source_root: assets/metaworld_mt50         # only these tasks' data files are fetched
+  local_repo_id: local/metaworld_r10_clip
+  local_root: assets/metaworld_r10_clip
+  demos_per_task: 50
+  action_clip: [-1.0, 1.0]                   # the range the simulator applies
+
+# The slides' ten tasks (NTUST meeting 2026-12-16, slide 8). NTUST's README runs
+# used box-close-v3 where this set has push-v3.
+tasks:
+  - reach-v3
+  - push-v3
+  - pick-place-v3
+  - button-press-v3
+  - drawer-open-v3
+  - door-open-v3
+  - bin-picking-v3
+  - shelf-place-v3
+  - hammer-v3
+  - assembly-v3
+
+# N demonstrations per task: the first N source episodes of each task by
+# episode_index, so smaller sets are subsets of larger ones.
+demo_counts: [10, 25, 50]
+train_seeds: [1000, 1001, 1002]
+
+eval:
+  env_type: metaworld
+  episodes_per_task: 20
+  batch_size: 5               # environments stepped together (LeRobot's eval.batch_size)
+  seed: 1000                  # episode i (0-based) of every task resets with seed 1000 + i
+  max_steps: 500              # MetaworldEnv._max_episode_steps, not configurable in LeRobot
+  frame0_fix: true            # see training/metaworld/frame0_fix.py
+  use_async_envs: false       # LeRobot's async envs need fork/forkserver; Windows has neither
+
+# Shared by every training run.
+train:
+  log_freq: 100
+  save_freq: 10000
+  num_workers: 4
+
+models:
+  act:
+    init: from scratch, ResNet18 backbone with ImageNet weights
+    steps: 49000
+    batch_size: 16
+    args:
+      - --policy.type=act
+      - '--policy.input_features={"observation.image": {"type": "VISUAL", "shape": [3, 480, 480]}, "observation.state": {"type": "STATE", "shape": [4]}}'
+  smolvla:
+    init: assets/smolvla_base_mw          # smolvla_base declaring 1 camera + 4-D state
+    steps: 20000
+    batch_size: 16
+    rename_map: {observation.image: observation.images.camera1}
+    args:
+      - --policy.path=assets/smolvla_base_mw
+  xvla:
+    init: assets/xvla_base_mw             # xvla-base declaring 1 camera + 4-D state
+    steps: 18000
+    batch_size: 8
+    rename_map: {observation.image: observation.images.image}
+    cast_actions_float32: true            # eval: bf16 actions cannot go to NumPy
+    args:
+      - --policy.path=assets/xvla_base_mw
+      - --policy.dtype=bfloat16
+      - --policy.action_mode=auto
+      # NTUST trains everything (879M parameters, 10.4 GiB). That does not fit in
+      # 8 GB, so the Florence-2 encoders are frozen here (deviation 3).
+      - --policy.freeze_vision_encoder=true
+      - --policy.freeze_language_encoder=true
+      - --policy.train_policy_transformer=true
+      - --policy.train_soft_prompts=true
+
+deviations:
+  - id: 1
+    what: LeRobot 0.6.1 and torch 2.10.0+cu128 on native Windows, not LeRobot 0.7.0, torch 2.15 on WSL2
+  - id: 2
+    what: push-v3 replaces box-close-v3, following the slides' task set
+  - id: 3
+    what: X-VLA trains with frozen Florence-2 vision and language encoders (8 GB GPU)
+  - id: 4
+    what: eval steps the 5 environments of a batch in one process (SyncVectorEnv), not 5 worker processes
+  - id: 5
+    what: same steps x batch as NTUST (same samples seen), so wall-clock per run is longer here

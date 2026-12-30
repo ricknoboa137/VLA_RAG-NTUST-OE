@@ -1,0 +1,300 @@
+{
+  "schema": "carma-metaworld-result/1",
+  "protocol_hash": "006181150b97",
+  "protocol_file": "training/metaworld/protocol.yaml",
+  "run": "act_n50_s1000_smoke",
+  "smoke": true,
+  "eval": {
+    "frame0_fix": true,
+    "fixed_resets": 22,
+    "seed": 1000,
+    "episodes_per_task": 2,
+    "tasks": [
+      "reach-v3",
+      "push-v3",
+      "pick-place-v3",
+      "button-press-v3",
+      "drawer-open-v3",
+      "door-open-v3",
+      "bin-picking-v3",
+      "shelf-place-v3",
+      "hammer-v3",
+      "assembly-v3"
+    ],
+    "max_steps": 500,
+    "batch_size": 5,
+    "use_async_envs": false
+  },
+  "train": {
+    "steps": 1000,
+    "batch_size": 16,
+    "steps_per_s": 4.163,
+    "train_wall_s": 299.4,
+    "peak_vram_reserved_gib": 3.67,
+    "loss_last": 1.705,
+    "smoke": true
+  },
+  "total": {
+    "successes": 1,
+    "episodes": 20,
+    "success_rate": 0.05,
+    "ci95_wilson": [
+      0.008881448702335523,
+      0.23613119546428119
+    ]
+  },
+  "rows": [
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "task": "reach-v3",
+      "model": "act",
+      "n_demos": 50,
+      "train_seed": 1000,
+      "eval_seed": 1000,
+      "successes": 1,
+      "episodes": 2,
+      "success_rate": 0.5,
+      "train_wall_s": 299.4,
+      "eval_wall_s": 134.1,
+      "protocol_hash": "006181150b97",
+      "smoke": true,
+      "episode_success": [
+        true,
+        false
+      ],
+      "reset_seeds": [
+        1000,
+        1001
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "task": "push-v3",
+      "model": "act",
+      "n_demos": 50,
+      "train_seed": 1000,
+      "eval_seed": 1000,
+      "successes": 0,
+      "episodes": 2,
+      "success_rate": 0.0,
+      "train_wall_s": 299.4,
+      "eval_wall_s": 134.1,
+      "protocol_hash": "006181150b97",
+      "smoke": true,
+      "episode_success": [
+        false,
+        false
+      ],
+      "reset_seeds": [
+        1000,
+        1001
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "task": "pick-place-v3",
+      "model": "act",
+      "n_demos": 50,
+      "train_seed": 1000,
+      "eval_seed": 1000,
+      "successes": 0,
+      "episodes": 2,
+      "success_rate": 0.0,
+      "train_wall_s": 299.4,
+      "eval_wall_s": 134.1,
+      "protocol_hash": "006181150b97",
+      "smoke": true,
+      "episode_success": [
+        false,
+        false
+      ],
+      "reset_seeds": [
+        1000,
+        1001
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "task": "button-press-v3",
+      "model": "act",
+      "n_demos": 50,
+      "train_seed": 1000,
+      "eval_seed": 1000,
+      "successes": 0,
+      "episodes": 2,
+      "success_rate": 0.0,
+      "train_wall_s": 299.4,
+      "eval_wall_s": 134.1,
+      "protocol_hash": "006181150b97",
+      "smoke": true,
+      "episode_success": [
+        false,
+        false
+      ],
+      "reset_seeds": [
+        1000,
+        1001
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "task": "drawer-open-v3",
+      "model": "act",
+      "n_demos": 50,
+      "train_seed": 1000,
+      "eval_seed": 1000,
+      "successes": 0,
+      "episodes": 2,
+      "success_rate": 0.0,
+      "train_wall_s": 299.4,
+      "eval_wall_s": 134.1,
+      "protocol_hash": "006181150b97",
+      "smoke": true,
+      "episode_success": [
+        false,
+        false
+      ],
+      "reset_seeds": [
+        1000,
+        1001
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "task": "door-open-v3",
+      "model": "act",
+      "n_demos": 50,
+      "train_seed": 1000,
+      "eval_seed": 1000,
+      "successes": 0,
+      "episodes": 2,
+      "success_rate": 0.0,
+      "train_wall_s": 299.4,
+      "eval_wall_s": 134.1,
+      "protocol_hash": "006181150b97",
+      "smoke": true,
+      "episode_success": [
+        false,
+        false
+      ],
+      "reset_seeds": [
+        1000,
+        1001
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "task": "bin-picking-v3",
+      "model": "act",
+      "n_demos": 50,
+      "train_seed": 1000,
+      "eval_seed": 1000,
+      "successes": 0,
+      "episodes": 2,
+      "success_rate": 0.0,
+      "train_wall_s": 299.4,
+      "eval_wall_s": 134.1,
+      "protocol_hash": "006181150b97",
+      "smoke": true,
+      "episode_success": [
+        false,
+        false
+      ],
+      "reset_seeds": [
+        1000,
+        1001
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "task": "shelf-place-v3",
+      "model": "act",
+      "n_demos": 50,
+      "train_seed": 1000,
+      "eval_seed": 1000,
+      "successes": 0,
+      "episodes": 2,
+      "success_rate": 0.0,
+      "train_wall_s": 299.4,
+      "eval_wall_s": 134.1,
+      "protocol_hash": "006181150b97",
+      "smoke": true,
+      "episode_success": [
+        false,
+        false
+      ],
+      "reset_seeds": [
+        1000,
+        1001
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "task": "hammer-v3",
+      "model": "act",
+      "n_demos": 50,
+      "train_seed": 1000,
+      "eval_seed": 1000,
+      "successes": 0,
+      "episodes": 2,
+      "success_rate": 0.0,
+      "train_wall_s": 299.4,
+      "eval_wall_s": 134.1,
+      "protocol_hash": "006181150b97",
+      "smoke": true,
+      "episode_success": [
+        false,
+        false
+      ],
+      "reset_seeds": [
+        1000,
+        1001
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "task": "assembly-v3",
+      "model": "act",
+      "n_demos": 50,
+      "train_seed": 1000,
+      "eval_seed": 1000,
+      "successes": 0,
+      "episodes": 2,
+      "success_rate": 0.0,
+      "train_wall_s": 299.4,
+      "eval_wall_s": 134.1,
+      "protocol_hash": "006181150b97",
+      "smoke": true,
+      "episode_success": [
+        false,
+        false
+      ],
+      "reset_seeds": [
+        1000,
+        1001
+      ]
+    }
+  ],
+  "software": {
+    "lerobot": "0.6.1",
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128",
+    "transformers": "5.5.4",
+    "metaworld": "3.0.0",
+    "mujoco": "3.3.0",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.6"
+  },
+  "commit": "001c582bd8212a9aeb5306ed64b4787bcbf0aa2b",
+  "dirty": false
+}
