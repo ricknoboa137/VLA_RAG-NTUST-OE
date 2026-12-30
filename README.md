@@ -39,6 +39,8 @@ and asset it uses is openly licensed (listed below).
 | `training/requirements.in`, `requirements-win64.lock`, `conda-win64.lock` | The pinned environment |
 | `scripts/fetch_training_assets.py` | The only network step: pinned weights and data into `assets/` |
 | `kinematics/so101.py`, `docs/so101-kinematics.md`, `tests/test_so101_kinematics.py` | SO-101 forward kinematics and gripper-facing-down inverse kinematics: how a gripper-position action (x, y, z) becomes joint angles for the SO-101 setting |
+| `speech/`, `scripts/listen.py`, `docs/speech.md`, `tests/test_speech_*.py` | Offline operator speech: microphone, transcription with safeguards, and a small command grammar (English and Spanish). Use it as it is or adapt it |
+| `docs/carma-overview.md` | A short description of CARMA (act, retrieve or ask, priced in one currency) and what it would take to wrap a Meta-World policy with it |
 | `training/results/` | Recorded results (JSON) and `RESULTS.md` |
 
 `assets/` (weights and data) and `runs/` (checkpoints and logs) are written by
