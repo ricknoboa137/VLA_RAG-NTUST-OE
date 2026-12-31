@@ -140,7 +140,51 @@ A partner reproduces a row from `carma_study.yaml`, `carma_fitted.json`
 and one commit: the hash is printed in every row, and a changed file is a
 new hash.
 
-## 6. On a real arm: what NTUST would measure
+## 6. First results (2027-01-01, study hash `3fd5ec897dd8`)
+
+SmolVLA N = 25, training seed 1000; 4 tasks, 3 seed sets of 20 episodes, so
+240 episodes per condition. Files: `training/results/2027-01-01_carma-keepout/`.
+
+| Condition | Success | Zone violations (95%) | Asks/ep | Retrieves/ep | Time cost, s/ep |
+|---|---|---|---|---|---|
+| `no_memory` | 46.2% | 33.8% (28.1-39.9) | 0 | 0 | 14.1 |
+| `unconditional_retrieval` | 47.1% | 30.8% (25.3-36.9) | 0 | 3.57 | 13.2 |
+| `ask_only` | 44.6% | 32.9% (27.3-39.1) | 0.71 | 0 | 20.2 |
+| `carma` | 47.5% | 22.1% (17.3-27.7) | 1.82 | 2.41 | 26.8 |
+| `carma_no_hygiene` | 46.7% | 22.5% (17.7-28.2) | 0.81 | 3.45 | 17.4 |
+| `gain_threshold` | 46.2% | 31.2% (25.7-37.4) | 0.30 | 1.05 | 16.0 |
+
+What this does and does not show:
+
+- **Success does not differ between conditions.** All six lie within 3 points,
+  well inside each other's intervals.
+- **The fewer violations of `carma` and `carma_no_hygiene` come from two tasks:**
+  drawer-open (25 of 60 without the layer, 3 and 0 with it) and, less,
+  assembly (21 to 15 and 19). On reach (25) and door-open (10) every condition
+  has the same number.
+- **Why: the policy runs 50 actions per decision.** Every violation of
+  `no_memory`, and every violation of `carma` on reach, door-open and assembly,
+  happens inside the first chunk, before there is a second decision. At the
+  first decision the gripper is usually too far from the box for the operator
+  to say anything. No arbiter can act on advice it cannot get in time.
+- **Asking does not pay on time cost here.** `carma` is the most expensive
+  condition. The cost model reads `u` as the probability of failure, but `u`
+  is fitted to "action error above the median", not to "will enter the box",
+  and the latency, reset time and efficacies are placeholders.
+- **Hygiene does not help in this study.** The hazard never moves, so there is
+  no drift for it to remove; without it, `carma` asks less and costs less.
+- On reach, 24 of the 35 episodes that stay out of the box run to the step
+  limit without the layer: the backbone is the limit there, not the box.
+- The uncertainty is informative but not calibrated (held-out Brier 0.218
+  against 0.250 for the base rate, ECE 0.105, AUC 0.739).
+- The intervals treat episodes as independent; conditions share start
+  positions, and four tasks are few.
+
+The obvious next study decides every 10 steps (replanning) so that a decision
+can happen near the hazard. That is a new study hash, and the comparison above
+should not be tuned in place.
+
+## 7. On a real arm: what NTUST would measure
 
 The study transfers to a real arm by replacing three declared values with
 measured ones, and the keep-out box with a real region to avoid:

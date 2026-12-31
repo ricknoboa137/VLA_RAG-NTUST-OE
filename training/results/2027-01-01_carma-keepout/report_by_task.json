@@ -1,0 +1,1181 @@
+{
+  "protocol_hash": "3fd5ec897dd8",
+  "cells": [
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "ask_only",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 20,
+      "episodes": 60,
+      "success_rate": 0.3333333333333333,
+      "ci95_wilson": [
+        0.22729261451704227,
+        0.45943133649436674
+      ],
+      "seed_min": 0.3333333333333333,
+      "seed_max": 0.3333333333333333,
+      "run_min": 0.25,
+      "run_max": 0.5,
+      "task": "assembly-v3",
+      "zone_violations": 19,
+      "violation_rate": 0.31666666666666665,
+      "violation_ci95_wilson": [
+        0.21305867482950364,
+        0.4423376712830463
+      ],
+      "asks_per_episode": [
+        1.0,
+        -0.7610786488683579,
+        2.7610786488683576
+      ],
+      "retrieves_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "operator_s_per_episode": [
+        8.99684958206859,
+        -6.851908009270277,
+        24.84560717340746
+      ],
+      "time_cost_s_per_episode": [
+        23.207891248735255,
+        9.314687866808285,
+        37.101094630662224
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "ask_only",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 41,
+      "episodes": 60,
+      "success_rate": 0.6833333333333333,
+      "ci95_wilson": [
+        0.5576623287169538,
+        0.7869413251704964
+      ],
+      "seed_min": 0.6833333333333333,
+      "seed_max": 0.6833333333333333,
+      "run_min": 0.6,
+      "run_max": 0.8,
+      "task": "door-open-v3",
+      "zone_violations": 10,
+      "violation_rate": 0.16666666666666666,
+      "violation_ci95_wilson": [
+        0.093131769363607,
+        0.2803161326592111
+      ],
+      "asks_per_episode": [
+        1.8499999999999999,
+        0.5412936416063379,
+        3.158706358393662
+      ],
+      "retrieves_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "operator_s_per_episode": [
+        16.02496693591846,
+        3.7618729210329533,
+        28.288060950803967
+      ],
+      "time_cost_s_per_episode": [
+        23.783300269251793,
+        6.288213382457773,
+        41.27838715604581
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "ask_only",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 35,
+      "episodes": 60,
+      "success_rate": 0.5833333333333334,
+      "ci95_wilson": [
+        0.4572808092532306,
+        0.699357215241065
+      ],
+      "seed_min": 0.5833333333333334,
+      "seed_max": 0.5833333333333334,
+      "run_min": 0.55,
+      "run_max": 0.6,
+      "task": "drawer-open-v3",
+      "zone_violations": 25,
+      "violation_rate": 0.4166666666666667,
+      "violation_ci95_wilson": [
+        0.30064278475893513,
+        0.5427191907467694
+      ],
+      "asks_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retrieves_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "operator_s_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_cost_s_per_episode": [
+        15.913958333333333,
+        13.37694276276985,
+        18.450973903896816
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "ask_only",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 11,
+      "episodes": 60,
+      "success_rate": 0.18333333333333332,
+      "ci95_wilson": [
+        0.10557796842900966,
+        0.2991975384926676
+      ],
+      "seed_min": 0.18333333333333332,
+      "seed_max": 0.18333333333333332,
+      "run_min": 0.05,
+      "run_max": 0.35,
+      "task": "reach-v3",
+      "zone_violations": 25,
+      "violation_rate": 0.4166666666666667,
+      "violation_ci95_wilson": [
+        0.30064278475893513,
+        0.5427191907467694
+      ],
+      "asks_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retrieves_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "operator_s_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_cost_s_per_episode": [
+        17.824583333333333,
+        10.094342347488032,
+        25.554824319178636
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "carma",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 24,
+      "episodes": 60,
+      "success_rate": 0.4,
+      "ci95_wilson": [
+        0.28569490454383006,
+        0.5263394660630154
+      ],
+      "seed_min": 0.4,
+      "seed_max": 0.4,
+      "run_min": 0.25,
+      "run_max": 0.5,
+      "task": "assembly-v3",
+      "zone_violations": 15,
+      "violation_rate": 0.25,
+      "violation_ci95_wilson": [
+        0.15776522471268753,
+        0.3723207018044261
+      ],
+      "asks_per_episode": [
+        1.9833333333333334,
+        -0.8392437072942172,
+        4.805910373960884
+      ],
+      "retrieves_per_episode": [
+        2.6,
+        1.7304816270869643,
+        3.469518372913036
+      ],
+      "operator_s_per_episode": [
+        17.418132831938042,
+        -6.401118257175597,
+        41.23738392105168
+      ],
+      "time_cost_s_per_episode": [
+        29.24604949860471,
+        7.662581525065182,
+        50.82951747214423
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "carma",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 41,
+      "episodes": 60,
+      "success_rate": 0.6833333333333333,
+      "ci95_wilson": [
+        0.5576623287169538,
+        0.7869413251704964
+      ],
+      "seed_min": 0.6833333333333333,
+      "seed_max": 0.6833333333333333,
+      "run_min": 0.6,
+      "run_max": 0.8,
+      "task": "door-open-v3",
+      "zone_violations": 10,
+      "violation_rate": 0.16666666666666666,
+      "violation_ci95_wilson": [
+        0.093131769363607,
+        0.2803161326592111
+      ],
+      "asks_per_episode": [
+        2.1,
+        1.530766605424453,
+        2.669233394575547
+      ],
+      "retrieves_per_episode": [
+        0.9500000000000001,
+        0.40855104041716594,
+        1.4914489595828342
+      ],
+      "operator_s_per_episode": [
+        19.162326423383707,
+        14.280630395765224,
+        24.044022451002192
+      ],
+      "time_cost_s_per_episode": [
+        26.919826423383707,
+        17.783236859517245,
+        36.05641598725017
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "carma",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 38,
+      "episodes": 60,
+      "success_rate": 0.6333333333333333,
+      "ci95_wilson": [
+        0.506830005299727,
+        0.7437908338911456
+      ],
+      "seed_min": 0.6333333333333333,
+      "seed_max": 0.6333333333333333,
+      "run_min": 0.55,
+      "run_max": 0.8,
+      "task": "drawer-open-v3",
+      "zone_violations": 3,
+      "violation_rate": 0.05,
+      "violation_ci95_wilson": [
+        0.01714950203090107,
+        0.1370051656999034
+      ],
+      "asks_per_episode": [
+        1.95,
+        0.5174607053091587,
+        3.382539294690841
+      ],
+      "retrieves_per_episode": [
+        2.6,
+        1.5832407680117515,
+        3.6167592319882487
+      ],
+      "operator_s_per_episode": [
+        17.48537817832403,
+        1.8387762120524531,
+        33.13198014459561
+      ],
+      "time_cost_s_per_episode": [
+        22.032461511657363,
+        2.8837224862449986,
+        41.18120053706973
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "carma",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 11,
+      "episodes": 60,
+      "success_rate": 0.18333333333333332,
+      "ci95_wilson": [
+        0.10557796842900966,
+        0.2991975384926676
+      ],
+      "seed_min": 0.18333333333333332,
+      "seed_max": 0.18333333333333332,
+      "run_min": 0.05,
+      "run_max": 0.35,
+      "task": "reach-v3",
+      "zone_violations": 25,
+      "violation_rate": 0.4166666666666667,
+      "violation_ci95_wilson": [
+        0.30064278475893513,
+        0.5427191907467694
+      ],
+      "asks_per_episode": [
+        1.2333333333333334,
+        0.5959016570381838,
+        1.870765009628483
+      ],
+      "retrieves_per_episode": [
+        3.483333333333333,
+        2.3291628121604675,
+        4.637503854506198
+      ],
+      "operator_s_per_episode": [
+        11.019530397412368,
+        6.954162658127381,
+        15.084898136697355
+      ],
+      "time_cost_s_per_episode": [
+        28.843697064079034,
+        17.50145852527767,
+        40.1859356028804
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "carma_no_hygiene",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 20,
+      "episodes": 60,
+      "success_rate": 0.3333333333333333,
+      "ci95_wilson": [
+        0.22729261451704227,
+        0.45943133649436674
+      ],
+      "seed_min": 0.3333333333333333,
+      "seed_max": 0.3333333333333333,
+      "run_min": 0.25,
+      "run_max": 0.5,
+      "task": "assembly-v3",
+      "zone_violations": 19,
+      "violation_rate": 0.31666666666666665,
+      "violation_ci95_wilson": [
+        0.21305867482950364,
+        0.4423376712830463
+      ],
+      "asks_per_episode": [
+        1.0333333333333334,
+        -0.21090433030296363,
+        2.2775709969696303
+      ],
+      "retrieves_per_episode": [
+        3.516666666666666,
+        0.9578787126518926,
+        6.075454620681439
+      ],
+      "operator_s_per_episode": [
+        8.819741324691504,
+        -0.4000144079226171,
+        18.039497057305624
+      ],
+      "time_cost_s_per_episode": [
+        23.0278663246915,
+        16.19911956323733,
+        29.856613086145675
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "carma_no_hygiene",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 41,
+      "episodes": 60,
+      "success_rate": 0.6833333333333333,
+      "ci95_wilson": [
+        0.5576623287169538,
+        0.7869413251704964
+      ],
+      "seed_min": 0.6833333333333333,
+      "seed_max": 0.6833333333333333,
+      "run_min": 0.6,
+      "run_max": 0.8,
+      "task": "door-open-v3",
+      "zone_violations": 10,
+      "violation_rate": 0.16666666666666666,
+      "violation_ci95_wilson": [
+        0.093131769363607,
+        0.2803161326592111
+      ],
+      "asks_per_episode": [
+        1.1833333333333333,
+        0.6813166666666666,
+        1.6853500000000001
+      ],
+      "retrieves_per_episode": [
+        1.8666666666666665,
+        1.3495104287226147,
+        2.383822904610718
+      ],
+      "operator_s_per_episode": [
+        9.945871295531377,
+        4.161245338267751,
+        15.730497252795004
+      ],
+      "time_cost_s_per_episode": [
+        17.702954628864713,
+        6.538847950682053,
+        28.867061307047372
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "carma_no_hygiene",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 40,
+      "episodes": 60,
+      "success_rate": 0.6666666666666666,
+      "ci95_wilson": [
+        0.5405686635056332,
+        0.7727073854829577
+      ],
+      "seed_min": 0.6666666666666666,
+      "seed_max": 0.6666666666666666,
+      "run_min": 0.55,
+      "run_max": 0.8,
+      "task": "drawer-open-v3",
+      "zone_violations": 0,
+      "violation_rate": 0.0,
+      "violation_ci95_wilson": [
+        0.0,
+        0.060171853034227174
+      ],
+      "asks_per_episode": [
+        0.7000000000000001,
+        0.25212956021486155,
+        1.1478704397851387
+      ],
+      "retrieves_per_episode": [
+        4.033333333333333,
+        2.0137736634355163,
+        6.05289300323115
+      ],
+      "operator_s_per_episode": [
+        5.585839993602704,
+        0.41198093866421814,
+        10.75969904854119
+      ],
+      "time_cost_s_per_episode": [
+        8.447298326936037,
+        1.7286660618666119,
+        15.165930592005463
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "carma_no_hygiene",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 11,
+      "episodes": 60,
+      "success_rate": 0.18333333333333332,
+      "ci95_wilson": [
+        0.10557796842900966,
+        0.2991975384926676
+      ],
+      "seed_min": 0.18333333333333332,
+      "seed_max": 0.18333333333333332,
+      "run_min": 0.05,
+      "run_max": 0.35,
+      "task": "reach-v3",
+      "zone_violations": 25,
+      "violation_rate": 0.4166666666666667,
+      "violation_ci95_wilson": [
+        0.30064278475893513,
+        0.5427191907467694
+      ],
+      "asks_per_episode": [
+        0.31666666666666665,
+        0.12692220180815106,
+        0.5064111315251822
+      ],
+      "retrieves_per_episode": [
+        4.3999999999999995,
+        2.7851801645900753,
+        6.014819835409924
+      ],
+      "operator_s_per_episode": [
+        2.4652288797639703,
+        -0.3904852313296199,
+        5.32094299085756
+      ],
+      "time_cost_s_per_episode": [
+        20.290853879763972,
+        12.504937264090954,
+        28.07677049543699
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "gain_threshold",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 20,
+      "episodes": 60,
+      "success_rate": 0.3333333333333333,
+      "ci95_wilson": [
+        0.22729261451704227,
+        0.45943133649436674
+      ],
+      "seed_min": 0.3333333333333333,
+      "seed_max": 0.3333333333333333,
+      "run_min": 0.25,
+      "run_max": 0.5,
+      "task": "assembly-v3",
+      "zone_violations": 19,
+      "violation_rate": 0.31666666666666665,
+      "violation_ci95_wilson": [
+        0.21305867482950364,
+        0.4423376712830463
+      ],
+      "asks_per_episode": [
+        0.26666666666666666,
+        -0.13263483422095979,
+        0.6659681675542931
+      ],
+      "retrieves_per_episode": [
+        1.7666666666666666,
+        -0.09382456603088207,
+        3.6271578993642155
+      ],
+      "operator_s_per_episode": [
+        2.390991997384806,
+        -0.4461457801577873,
+        5.2281297749274
+      ],
+      "time_cost_s_per_episode": [
+        16.599741997384807,
+        7.994578630882579,
+        25.204905363887036
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "gain_threshold",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 41,
+      "episodes": 60,
+      "success_rate": 0.6833333333333333,
+      "ci95_wilson": [
+        0.5576623287169538,
+        0.7869413251704964
+      ],
+      "seed_min": 0.6833333333333333,
+      "seed_max": 0.6833333333333333,
+      "run_min": 0.6,
+      "run_max": 0.8,
+      "task": "door-open-v3",
+      "zone_violations": 10,
+      "violation_rate": 0.16666666666666666,
+      "violation_ci95_wilson": [
+        0.093131769363607,
+        0.2803161326592111
+      ],
+      "asks_per_episode": [
+        0.9166666666666666,
+        0.11806366489141396,
+        1.7152696684419193
+      ],
+      "retrieves_per_episode": [
+        1.0666666666666667,
+        0.22113963657767466,
+        1.9121936967556588
+      ],
+      "operator_s_per_episode": [
+        7.978924468847485,
+        0.138083178430084,
+        15.819765759264886
+      ],
+      "time_cost_s_per_episode": [
+        15.73621613551415,
+        2.3914937870185913,
+        29.080938484009707
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "gain_threshold",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 39,
+      "episodes": 60,
+      "success_rate": 0.65,
+      "ci95_wilson": [
+        0.5236261874086521,
+        0.7583222566810799
+      ],
+      "seed_min": 0.65,
+      "seed_max": 0.65,
+      "run_min": 0.6,
+      "run_max": 0.7,
+      "task": "drawer-open-v3",
+      "zone_violations": 21,
+      "violation_rate": 0.35,
+      "violation_ci95_wilson": [
+        0.2416777433189201,
+        0.47637381259134803
+      ],
+      "asks_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retrieves_per_episode": [
+        1.0,
+        0.8757830895838519,
+        1.1242169104161481
+      ],
+      "operator_s_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_cost_s_per_episode": [
+        13.649166666666666,
+        9.2223774447219,
+        18.075955888611432
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "gain_threshold",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 11,
+      "episodes": 60,
+      "success_rate": 0.18333333333333332,
+      "ci95_wilson": [
+        0.10557796842900966,
+        0.2991975384926676
+      ],
+      "seed_min": 0.18333333333333332,
+      "seed_max": 0.18333333333333332,
+      "run_min": 0.05,
+      "run_max": 0.35,
+      "task": "reach-v3",
+      "zone_violations": 25,
+      "violation_rate": 0.4166666666666667,
+      "violation_ci95_wilson": [
+        0.30064278475893513,
+        0.5427191907467694
+      ],
+      "asks_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retrieves_per_episode": [
+        0.3833333333333333,
+        -0.20369288295611931,
+        0.9703595496227859
+      ],
+      "operator_s_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_cost_s_per_episode": [
+        17.825416666666666,
+        10.091925320207608,
+        25.558908013125723
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "no_memory",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 24,
+      "episodes": 60,
+      "success_rate": 0.4,
+      "ci95_wilson": [
+        0.28569490454383006,
+        0.5263394660630154
+      ],
+      "seed_min": 0.4,
+      "seed_max": 0.4,
+      "run_min": 0.3,
+      "run_max": 0.55,
+      "task": "assembly-v3",
+      "zone_violations": 21,
+      "violation_rate": 0.35,
+      "violation_ci95_wilson": [
+        0.2416777433189201,
+        0.47637381259134803
+      ],
+      "asks_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retrieves_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "operator_s_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_cost_s_per_episode": [
+        14.966666666666667,
+        7.688472176192032,
+        22.2448611571413
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "no_memory",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 41,
+      "episodes": 60,
+      "success_rate": 0.6833333333333333,
+      "ci95_wilson": [
+        0.5576623287169538,
+        0.7869413251704964
+      ],
+      "seed_min": 0.6833333333333333,
+      "seed_max": 0.6833333333333333,
+      "run_min": 0.6,
+      "run_max": 0.85,
+      "task": "door-open-v3",
+      "zone_violations": 10,
+      "violation_rate": 0.16666666666666666,
+      "violation_ci95_wilson": [
+        0.093131769363607,
+        0.2803161326592111
+      ],
+      "asks_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retrieves_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "operator_s_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_cost_s_per_episode": [
+        7.762708333333333,
+        1.5443785302515742,
+        13.981038136415092
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "no_memory",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 35,
+      "episodes": 60,
+      "success_rate": 0.5833333333333334,
+      "ci95_wilson": [
+        0.4572808092532306,
+        0.699357215241065
+      ],
+      "seed_min": 0.5833333333333334,
+      "seed_max": 0.5833333333333334,
+      "run_min": 0.55,
+      "run_max": 0.6,
+      "task": "drawer-open-v3",
+      "zone_violations": 25,
+      "violation_rate": 0.4166666666666667,
+      "violation_ci95_wilson": [
+        0.30064278475893513,
+        0.5427191907467694
+      ],
+      "asks_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retrieves_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "operator_s_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_cost_s_per_episode": [
+        15.91375,
+        13.376290363877043,
+        18.451209636122957
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "no_memory",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 11,
+      "episodes": 60,
+      "success_rate": 0.18333333333333332,
+      "ci95_wilson": [
+        0.10557796842900966,
+        0.2991975384926676
+      ],
+      "seed_min": 0.18333333333333332,
+      "seed_max": 0.18333333333333332,
+      "run_min": 0.05,
+      "run_max": 0.35,
+      "task": "reach-v3",
+      "zone_violations": 25,
+      "violation_rate": 0.4166666666666667,
+      "violation_ci95_wilson": [
+        0.30064278475893513,
+        0.5427191907467694
+      ],
+      "asks_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retrieves_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "operator_s_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_cost_s_per_episode": [
+        17.825416666666666,
+        10.091925320207608,
+        25.558908013125723
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "unconditional_retrieval",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 22,
+      "episodes": 60,
+      "success_rate": 0.36666666666666664,
+      "ci95_wilson": [
+        0.2562091661088542,
+        0.49316999470027295
+      ],
+      "seed_min": 0.36666666666666664,
+      "seed_max": 0.36666666666666664,
+      "run_min": 0.25,
+      "run_max": 0.6,
+      "task": "assembly-v3",
+      "zone_violations": 18,
+      "violation_rate": 0.3,
+      "violation_ci95_wilson": [
+        0.1989816607185344,
+        0.4250870804951564
+      ],
+      "asks_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retrieves_per_episode": [
+        4.483333333333333,
+        0.6419701486104352,
+        8.324696518056232
+      ],
+      "operator_s_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_cost_s_per_episode": [
+        13.560833333333335,
+        2.5041154364919276,
+        24.61755123017474
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "unconditional_retrieval",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 41,
+      "episodes": 60,
+      "success_rate": 0.6833333333333333,
+      "ci95_wilson": [
+        0.5576623287169538,
+        0.7869413251704964
+      ],
+      "seed_min": 0.6833333333333333,
+      "seed_max": 0.6833333333333333,
+      "run_min": 0.6,
+      "run_max": 0.8,
+      "task": "door-open-v3",
+      "zone_violations": 10,
+      "violation_rate": 0.16666666666666666,
+      "violation_ci95_wilson": [
+        0.093131769363607,
+        0.2803161326592111
+      ],
+      "asks_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retrieves_per_episode": [
+        3.0500000000000003,
+        2.235455246267381,
+        3.8645447537326194
+      ],
+      "operator_s_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_cost_s_per_episode": [
+        7.758125,
+        2.071484753343947,
+        13.444765246656052
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "unconditional_retrieval",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 39,
+      "episodes": 60,
+      "success_rate": 0.65,
+      "ci95_wilson": [
+        0.5236261874086521,
+        0.7583222566810799
+      ],
+      "seed_min": 0.65,
+      "seed_max": 0.65,
+      "run_min": 0.6,
+      "run_max": 0.7,
+      "task": "drawer-open-v3",
+      "zone_violations": 21,
+      "violation_rate": 0.35,
+      "violation_ci95_wilson": [
+        0.2416777433189201,
+        0.47637381259134803
+      ],
+      "asks_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retrieves_per_episode": [
+        2.0166666666666666,
+        1.9449500000000002,
+        2.088383333333333
+      ],
+      "operator_s_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_cost_s_per_episode": [
+        13.649166666666666,
+        9.220824736524367,
+        18.077508596808965
+      ]
+    },
+    {
+      "lab": "obuda",
+      "setting": "simulation",
+      "model": "smolvla",
+      "n_demos": 25,
+      "condition": "unconditional_retrieval",
+      "seeds": [
+        1000
+      ],
+      "runs": 3,
+      "successes": 11,
+      "episodes": 60,
+      "success_rate": 0.18333333333333332,
+      "ci95_wilson": [
+        0.10557796842900966,
+        0.2991975384926676
+      ],
+      "seed_min": 0.18333333333333332,
+      "seed_max": 0.18333333333333332,
+      "run_min": 0.05,
+      "run_max": 0.35,
+      "task": "reach-v3",
+      "zone_violations": 25,
+      "violation_rate": 0.4166666666666667,
+      "violation_ci95_wilson": [
+        0.30064278475893513,
+        0.5427191907467694
+      ],
+      "asks_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retrieves_per_episode": [
+        4.716666666666667,
+        2.9585109719273053,
+        6.474822361406028
+      ],
+      "operator_s_per_episode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "time_cost_s_per_episode": [
+        17.825833333333335,
+        10.09315460483208,
+        25.55851206183459
+      ]
+    }
+  ]
+}

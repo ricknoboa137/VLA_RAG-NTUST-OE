@@ -63,3 +63,32 @@ Schedule for the 27 runs (`training/metaworld/grid.py`, one at a time; `--run K`
 
 About 77 h of training plus 27 evaluations (about 6 h), so about nine nights
 at three runs a night. Entries 0-2 give NTUST's headline column first.
+
+## 2027-01-01: decision layer on the protocol (keep-out-box study)
+
+Folders: `2026-12-31_carma-calibration/`, `2027-01-01_carma-keepout/`. Method
+and reading of the numbers: `docs/carma-integration.md`.
+
+Base success, protocol evaluation, 20 episodes per task, seed 1000, on the
+8 GB laptop GPU:
+
+| Task | SmolVLA N=50 | SmolVLA N=25 |
+|---|---|---|
+| reach | 14 | 10 |
+| push | 13 | 12 |
+| pick-place | 16 | 14 |
+| button-press | 20 | 20 |
+| drawer-open | 20 | 20 |
+| door-open | 18 | 18 |
+| bin-picking | 16 | 14 |
+| shelf-place | 5 | 6 |
+| hammer | 3 | 5 |
+| assembly | 10 | 6 |
+| **All** | **135/200** | **125/200** |
+
+Training wall time: N=50 4.3 h, N=25 5.0 h (other work shared the machine).
+
+Study (N=25, 240 episodes per condition): zone violations 33.8% without the
+layer, 22.1% with `carma`, 22.5% with `carma_no_hygiene`; success 44.6-47.5%
+with no difference between conditions. Full table and limits in the doc.
+
