@@ -58,7 +58,4 @@ arbiter, and the cost-aware arbiter with hygiene off.
 
 ## Status
 
-CARMA is a private research project and not yet released; its interfaces may
-change. What is shared here is the part that is useful on its own today: the
-speech front end and the SO-101 kinematics. If you want to try the decision layer
-around your policy, say so and we will agree how to share it.
+CARMA is a private research project; the full system (simulation, navigation policies, headset interface, study configs) is not released and its interfaces may change. Shared here: the decision layer itself (`carma_layer/`, `docs/decision-layer.md`), the speech front end (`speech/`, `ros2/carma_voice/`) and the SO-101 kinematics. Everything in this repository runs on its own and is tested.

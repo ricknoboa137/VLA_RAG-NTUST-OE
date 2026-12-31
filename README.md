@@ -42,6 +42,7 @@ and asset it uses is openly licensed (listed below).
 | `speech/`, `scripts/listen.py`, `docs/speech.md`, `tests/test_speech_*.py` | Offline operator speech: microphone, transcription with safeguards, and a small command grammar (English and Spanish). Use it as it is or adapt it |
 | `ros2/carma_voice/` | The same speech front end as a ROS 2 (Jazzy) node: WAV clips in over MQTT, text and intent out over MQTT and `/carma/operator/utterance`. See its README |
 | `docs/carma-overview.md` | A short description of CARMA (act, retrieve or ask, priced in one currency) and what it would take to wrap a Meta-World policy with it |
+| `carma_layer/`, `docs/decision-layer.md`, `tests/test_layer*.py` | The decision layer: act, retrieve advice or ask, priced in expected seconds. `build_layer(policy, operator)` wraps any policy. The cost model, memory, arbiters, a scripted operator, tests |
 | `training/results/` | Recorded results (JSON) and `RESULTS.md` |
 
 `assets/` (weights and data) and `runs/` (checkpoints and logs) are written by
