@@ -36,8 +36,10 @@ uncertainty:
   # next actions exceeds the median of that error over the fit half.
   wrong_rule: median_of_fit
 
-# Chosen from the base evaluation of the backbone (docs/carma-integration.md).
-tasks: []
+# Of the five tasks with a feasible box, the four where the backbone (N=25, seed 1000)
+# succeeds most: its base success over 20 episodes was drawer-open 1.00, door-open
+# 0.90, reach 0.50, assembly 0.30; hammer (0.25) is left out.
+tasks: [reach-v3, drawer-open-v3, door-open-v3, assembly-v3]
 
 # One box per task, placed by rule from the unseen demonstrations
 # (carma_metaworld.place_boxes); the resulting boxes are in carma_fitted.json.
