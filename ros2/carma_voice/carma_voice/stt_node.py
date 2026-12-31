@@ -36,12 +36,8 @@ class SttNode(Node):
     def __init__(self) -> None:
         super().__init__("carma_stt")
         self.declare_parameter("model_path", "assets/faster-whisper-base")
-        self.declare_parameter(
-            "languages", "en,es"
-        )  # operator languages to choose among
-        self.declare_parameter(
-            "language", "auto"
-        )  # "auto" picks from languages; else forced
+        self.declare_parameter("languages", "en,es")  # operator languages to choose among
+        self.declare_parameter("language", "auto")  # "auto" picks from languages; else forced
         self.declare_parameter("compute_type", "int8")
         self.declare_parameter("cpu_threads", 4)
         self.declare_parameter("max_clip_s", 15.0)
@@ -84,14 +80,10 @@ class SttNode(Node):
         self._pub = self.create_publisher(String, "/carma/operator/utterance", 10)
         self._clips: queue.Queue[tuple[bytes, float, float]] = queue.Queue(maxsize=4)
         self._stop = threading.Event()
-        self._worker = threading.Thread(
-            target=self._work, name="stt-worker", daemon=True
-        )
+        self._worker = threading.Thread(target=self._work, name="stt-worker", daemon=True)
         self._worker.start()
 
-        self._mqtt = MqttLink(
-            param("mqtt_host").value, param("mqtt_port").value, "carma-stt"
-        )
+        self._mqtt = MqttLink(param("mqtt_host").value, param("mqtt_port").value, "carma-stt")
         self._mqtt.subscribe(f"{prefix}/operator/audio", self._on_clip, qos=1)
 
     def _on_clip(self, _topic: str, payload: bytes) -> None:
@@ -140,9 +132,7 @@ class SttNode(Node):
         payload_json = json.dumps(result, ensure_ascii=False, sort_keys=True)
         self._pub.publish(String(data=payload_json))
         self._mqtt.publish(self._out_topic, payload_json, qos=1)
-        verdict = (
-            f"rejected ({heard.rejected})" if heard.rejected else heard.intent.value
-        )
+        verdict = f"rejected ({heard.rejected})" if heard.rejected else heard.intent.value
         self.get_logger().info(
             f"[{heard.language} {heard.language_probability:.2f}] {verdict}: {heard.text!r} "
             f"({heard.audio_s:.1f} s audio, {latency_s:.2f} s)"

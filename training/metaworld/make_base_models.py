@@ -37,10 +37,7 @@ STATE = {"type": "STATE", "shape": [4]}
 IMAGE_SHAPE = [3, 480, 480]
 
 # model key in protocol.yaml -> (source asset, destination asset)
-BASES = {
-    "smolvla": ("smolvla_base", "smolvla_base_mw"),
-    "xvla": ("xvla_base", "xvla_base_mw"),
-}
+BASES = {"smolvla": ("smolvla_base", "smolvla_base_mw"), "xvla": ("xvla_base", "xvla_base_mw")}
 
 
 def _copy(src: Path, dst: Path) -> None:
@@ -67,9 +64,7 @@ def rewrite(model: str, protocol: dict[str, Any]) -> dict[str, Any]:
     src_name, dst_name = BASES[model]
     src, dst = REPO / "assets" / src_name, REPO / "assets" / dst_name
     if not src.exists():
-        raise SystemExit(
-            f"{src} missing: python scripts/fetch_training_assets.py {src_name}"
-        )
+        raise SystemExit(f"{src} missing: python scripts/fetch_training_assets.py {src_name}")
     _copy(src, dst)
     config_file = dst / "config.json"
     config = json.loads(config_file.read_text(encoding="utf-8"))

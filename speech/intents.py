@@ -57,9 +57,7 @@ class OperatorIntent:
 
 _MAX_COMMAND_WORDS = 4
 
-_STOP_STRONG = frozenset(
-    {"stop", "halt", "freeze", "alto", "detente", "detener", "quieto"}
-)
+_STOP_STRONG = frozenset({"stop", "halt", "freeze", "alto", "detente", "detener", "quieto"})
 _STOP_SHORT_ONLY = frozenset({"para", "parar", "parate"})
 _GO = frozenset(
     {
@@ -78,13 +76,9 @@ _GO = frozenset(
 _TURN = frozenset({"turn", "gira", "girar", "dobla", "doblar", "voltea"})
 _LEFT = frozenset({"left", "izquierda"})
 _RIGHT = frozenset({"right", "derecha"})
-_YES = frozenset(
-    {"yes", "yeah", "yep", "correct", "affirmative", "si", "claro", "correcto"}
-)
+_YES = frozenset({"yes", "yeah", "yep", "correct", "affirmative", "si", "claro", "correcto"})
 _NO = frozenset({"no", "nope", "negative", "incorrect", "negativo", "incorrecto"})
-_YES_PHRASES = frozenset(
-    {"thats right", "that is right", "exactly", "exacto", "eso es"}
-)
+_YES_PHRASES = frozenset({"thats right", "that is right", "exactly", "exacto", "eso es"})
 
 
 def normalise(text: str) -> list[str]:
@@ -94,9 +88,7 @@ def normalise(text: str) -> list[str]:
     """
     decomposed = unicodedata.normalize("NFKD", text.lower())
     ascii_only = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
-    ascii_only = ascii_only.replace("'", "").replace(
-        chr(0x2019), ""
-    )  # straight and curly
+    ascii_only = ascii_only.replace("'", "").replace(chr(0x2019), "")  # straight and curly
     return re.sub(r"[^a-z0-9]+", " ", ascii_only).split()
 
 
@@ -117,9 +109,7 @@ def parse_utterance(text: str, language: str = "") -> OperatorIntent:
     short = len(words) <= _MAX_COMMAND_WORDS
     vocabulary = set(words)
 
-    if words[0] in _STOP_STRONG or (
-        short and vocabulary & (_STOP_STRONG | _STOP_SHORT_ONLY)
-    ):
+    if words[0] in _STOP_STRONG or (short and vocabulary & (_STOP_STRONG | _STOP_SHORT_ONLY)):
         return OperatorIntent(IntentKind.STOP, trimmed, language)
 
     if not short:

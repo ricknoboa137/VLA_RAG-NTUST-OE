@@ -29,9 +29,7 @@ def _remove_link(link: Path) -> None:
         link.rmdir()
 
 
-def _with_junction_fallback(
-    original: Callable[[Path], object],
-) -> Callable[[Path], object]:
+def _with_junction_fallback(original: Callable[[Path], object]) -> Callable[[Path], object]:
     def update_last_checkpoint(checkpoint_dir: Path) -> object:
         last = checkpoint_dir.parent / "last"
         _remove_link(last)

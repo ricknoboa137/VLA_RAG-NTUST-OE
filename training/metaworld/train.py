@@ -46,9 +46,7 @@ from protocol import (
 )
 
 RUNS = REPO / "runs" / "metaworld"
-_STEP_LINE = re.compile(
-    r"step:(\S+).*?loss:([0-9.]+).*?updt_s:([0-9.]+).*?data_s:([0-9.]+)"
-)
+_STEP_LINE = re.compile(r"step:(\S+).*?loss:([0-9.]+).*?updt_s:([0-9.]+).*?data_s:([0-9.]+)")
 
 
 def build_args(
@@ -66,9 +64,7 @@ def build_args(
         f"--dataset.root={ds['local_root']}",
     ]
     if n != ds["demos_per_task"]:
-        args.append(
-            f"--dataset.episodes=[{','.join(str(i) for i in episodes_for_n(n))}]"
-        )
+        args.append(f"--dataset.episodes=[{','.join(str(i) for i in episodes_for_n(n))}]")
     args += [
         f"--batch_size={spec['batch_size']}",
         f"--steps={steps}",
@@ -94,12 +90,7 @@ def parse_log(text: str) -> dict[str, Any]:
     """
     rows = [(float(m[2]), float(m[3]), float(m[4])) for m in _STEP_LINE.finditer(text)]
     if not rows:
-        return {
-            "steps_per_s": None,
-            "loss_first": None,
-            "loss_last": None,
-            "logged_intervals": 0,
-        }
+        return {"steps_per_s": None, "loss_first": None, "loss_last": None, "logged_intervals": 0}
     timed = rows[1:] or rows
     per_step = sum(u + d for _, u, d in timed) / len(timed)
     return {
@@ -121,17 +112,13 @@ def main() -> int:
     parser.add_argument("--model", required=True)
     parser.add_argument("--n", type=int, required=True, help="demonstrations per task")
     parser.add_argument("--seed", type=int, required=True, help="training seed")
-    parser.add_argument(
-        "--steps", type=int, help="override for a smoke test; tags the run 'smoke'"
-    )
+    parser.add_argument("--steps", type=int, help="override for a smoke test; tags the run 'smoke'")
     parser.add_argument("--vram-limit-gib", type=float, default=7.6)
     args = parser.parse_args()
 
     protocol = load_protocol()
     if args.model not in protocol["models"]:
-        raise SystemExit(
-            f"unknown model {args.model}; protocol has {sorted(protocol['models'])}"
-        )
+        raise SystemExit(f"unknown model {args.model}; protocol has {sorted(protocol['models'])}")
     if args.n not in protocol["demo_counts"]:
         raise SystemExit(
             f"N={args.n} is not in the protocol's demo_counts {protocol['demo_counts']}"
@@ -159,22 +146,13 @@ def main() -> int:
     t0 = time.perf_counter()
     with (out / "train.log").open("w", encoding="utf-8") as log:
         proc = subprocess.run(
-            cmd,
-            cwd=REPO,
-            env=offline_env(),
-            stdout=log,
-            stderr=subprocess.STDOUT,
-            check=False,
+            cmd, cwd=REPO, env=offline_env(), stdout=log, stderr=subprocess.STDOUT, check=False
         )
     wall_s = time.perf_counter() - t0
 
     text = (out / "train.log").read_text(encoding="utf-8", errors="replace")
     measure_file = out / "train.measure.json"
-    measure = (
-        json.loads(measure_file.read_text(encoding="utf-8"))
-        if measure_file.exists()
-        else {}
-    )
+    measure = json.loads(measure_file.read_text(encoding="utf-8")) if measure_file.exists() else {}
     record = {
         "run": str(name),
         "model": args.model,
@@ -194,16 +172,12 @@ def main() -> int:
         "error": measure.get("error"),
         "gpu": measure.get("gpu"),
         "software": software_versions(),
-        "checkpoint": (
-            out / "train" / "checkpoints" / f"{steps:06d}" / "pretrained_model"
-        )
+        "checkpoint": (out / "train" / "checkpoints" / f"{steps:06d}" / "pretrained_model")
         .relative_to(REPO)
         .as_posix(),
         "command": cmd[1:],
     }
-    (out / "train_record.json").write_text(
-        json.dumps(record, indent=2) + "\n", encoding="utf-8"
-    )
+    (out / "train_record.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     summary = {
         k: record[k]
         for k in (

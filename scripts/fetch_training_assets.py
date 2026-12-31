@@ -76,13 +76,7 @@ ASSETS: dict[str, Asset] = {
         repo="facebook/bart-large",
         revision="cb48c1365bd826bd521f650dc2e0940aee54720c",
         licence="Apache-2.0",
-        allow_patterns=(
-            "config.json",
-            "tokenizer*.json",
-            "vocab.json",
-            "merges.txt",
-            "README.md",
-        ),
+        allow_patterns=("config.json", "tokenizer*.json", "vocab.json", "merges.txt", "README.md"),
     ),
     # Meta-World MT50 scripted demonstrations, 50 per task, one 480x480 camera
     # (training/metaworld/). The full dataset is 46 GB; only the metadata and the
@@ -131,9 +125,7 @@ def _metaworld_data_files(dest: Path) -> list[str]:
     files: set[str] = set()
     found: set[str] = set()
     for meta in sorted((dest / "meta" / "episodes").glob("*/*.parquet")):
-        table = pq.read_table(
-            meta, columns=["tasks", "data/chunk_index", "data/file_index"]
-        )
+        table = pq.read_table(meta, columns=["tasks", "data/chunk_index", "data/file_index"])
         for row in table.to_pylist():
             task = row["tasks"][0]
             if task in wanted:
@@ -215,9 +207,7 @@ def _localise_xvla(dest: Path, tokenizer_dir: Path) -> None:
 def main() -> int:
     """Fetch the requested asset into ``assets/<name>``."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "name", choices=sorted(ASSETS) + sorted(URL_ASSETS), help="asset to fetch"
-    )
+    parser.add_argument("name", choices=sorted(ASSETS) + sorted(URL_ASSETS), help="asset to fetch")
     parser.add_argument(
         "--assets",
         type=Path,
@@ -229,10 +219,7 @@ def main() -> int:
     try:
         from huggingface_hub import snapshot_download
     except ImportError:
-        print(
-            "run this from the training environment (training/README.md)",
-            file=sys.stderr,
-        )
+        print("run this from the training environment (training/README.md)", file=sys.stderr)
         return 1
 
     if args.name in URL_ASSETS:

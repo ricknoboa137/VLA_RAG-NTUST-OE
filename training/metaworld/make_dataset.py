@@ -82,9 +82,7 @@ def _features(root: Path) -> dict[str, Any]:
 
 
 def _frame(row: dict[str, Any], low: float, high: float, task: str) -> dict[str, Any]:
-    image = np.asarray(
-        Image.open(io.BytesIO(row["observation.image"]["bytes"])).convert("RGB")
-    )
+    image = np.asarray(Image.open(io.BytesIO(row["observation.image"]["bytes"])).convert("RGB"))
     return {
         "observation.state": np.asarray(row["observation.state"], dtype=np.float32),
         "action": np.clip(np.asarray(row["action"], dtype=np.float32), low, high),
@@ -157,17 +155,13 @@ def verify(protocol: dict[str, Any], split: dict[str, Any]) -> bool:
         start = int(local.meta.episodes[ep["local_episode"]]["dataset_from_index"])
         end = int(local.meta.episodes[ep["local_episode"]]["dataset_to_index"])
         if end - start != len(rows):
-            print(
-                f"episode {ep['local_episode']}: {end - start} frames, source {len(rows)}"
-            )
+            print(f"episode {ep['local_episode']}: {end - start} frames, source {len(rows)}")
             ok = False
             continue
         hf = local.hf_dataset.select(range(start, end)).with_format(None)
         actions = np.asarray(hf["action"], dtype=np.float32)
         source_actions = np.asarray([r["action"] for r in rows], dtype=np.float32)
-        clipped += int(
-            np.any(source_actions != np.clip(source_actions, low, high), axis=1).sum()
-        )
+        clipped += int(np.any(source_actions != np.clip(source_actions, low, high), axis=1).sum())
         same = (
             np.array_equal(actions, np.clip(source_actions, low, high))
             and np.array_equal(
@@ -184,15 +178,11 @@ def verify(protocol: dict[str, Any], split: dict[str, Any]) -> bool:
                 .transpose(1, 2, 0)
             )
             theirs = np.asarray(
-                Image.open(io.BytesIO(rows[i]["observation.image"]["bytes"])).convert(
-                    "RGB"
-                )
+                Image.open(io.BytesIO(rows[i]["observation.image"]["bytes"])).convert("RGB")
             )
             same = same and np.array_equal(mine, theirs)
         if not same:
-            print(
-                f"episode {ep['local_episode']} (source {ep['source_episode']}) differs"
-            )
+            print(f"episode {ep['local_episode']} (source {ep['source_episode']}) differs")
             ok = False
     print(f"frames whose action was clipped: {clipped}; verified: {ok}")
     return ok
@@ -203,16 +193,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument(
-        "--verify", action="store_true", help="only verify an existing build"
-    )
+    parser.add_argument("--verify", action="store_true", help="only verify an existing build")
     args = parser.parse_args()
     set_offline_env()
     protocol, split = load_protocol(), load_split()
     if split["revision"] != protocol["dataset"]["source_revision"]:
-        raise SystemExit(
-            "split file was made from another dataset revision; rerun make_splits.py"
-        )
+        raise SystemExit("split file was made from another dataset revision; rerun make_splits.py")
     if not args.verify:
         build(protocol, split)
     return 0 if verify(protocol, split) else 1

@@ -45,9 +45,7 @@ def wilson(successes: int, n: int, z: float = 1.959964) -> tuple[float, float]:
     return (max(0.0, centre - half), min(1.0, centre + half))
 
 
-def diff_interval(
-    s1: int, n1: int, s2: int, n2: int, z: float = 1.959964
-) -> tuple[float, float]:
+def diff_interval(s1: int, n1: int, s2: int, n2: int, z: float = 1.959964) -> tuple[float, float]:
     """Difference p1 - p2 and its 95% normal-approximation half-width, as NTUST report it."""
     p1, p2 = s1 / n1, s2 / n2
     return (p1 - p2, z * math.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2))
@@ -59,10 +57,7 @@ def check_rows(rows: list[dict[str, Any]]) -> None:
         missing = [f for f in ROW_FIELDS if f not in row]
         if missing:
             raise ValueError(f"row for {row.get('task')} lacks {missing}")
-        if (
-            row["episodes"]
-            and abs(row["success_rate"] - row["successes"] / row["episodes"]) > 1e-9
-        ):
+        if row["episodes"] and abs(row["success_rate"] - row["successes"] / row["episodes"]) > 1e-9:
             raise ValueError(
                 f"row for {row['task']}: success_rate does not match successes/episodes"
             )

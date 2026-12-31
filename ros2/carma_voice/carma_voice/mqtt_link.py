@@ -18,13 +18,9 @@ class MqttLink:
     Subscriptions are renewed on every reconnect.
     """
 
-    def __init__(
-        self, host: str, port: int, client_id: str, keepalive_s: int = 30
-    ) -> None:
+    def __init__(self, host: str, port: int, client_id: str, keepalive_s: int = 30) -> None:
         self._handlers: dict[str, MessageHandler] = {}
-        self._client = mqtt.Client(
-            mqtt.CallbackAPIVersion.VERSION2, client_id=client_id
-        )
+        self._client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_id)
         self._client.on_connect = self._on_connect
         self._client.on_message = self._on_message
         self._client.reconnect_delay_set(min_delay=1, max_delay=30)
@@ -36,9 +32,7 @@ class MqttLink:
         """True while the broker connection is up."""
         return self._client.is_connected()
 
-    def publish(
-        self, topic: str, payload: bytes | str, qos: int = 0, retain: bool = False
-    ) -> None:
+    def publish(self, topic: str, payload: bytes | str, qos: int = 0, retain: bool = False) -> None:
         """Queue one message."""
         self._client.publish(topic, payload, qos=qos, retain=retain)
 

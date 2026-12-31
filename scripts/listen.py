@@ -60,26 +60,18 @@ def handle(transcriber: Transcriber, wav_bytes: bytes) -> None:
     )
 
 
-def _vad_loop(
-    stream: sd.InputStream, rate: int, args: argparse.Namespace, send: object
-) -> None:
+def _vad_loop(stream: sd.InputStream, rate: int, args: argparse.Namespace, send: object) -> None:
     block = int(rate * BLOCK_S)
     print("calibrating: stay quiet for one second…", flush=True)
     noise = [_level_dbfs(stream.read(block)[0]) for _ in range(int(1.0 / BLOCK_S))]
-    threshold = (
-        args.threshold
-        if args.threshold is not None
-        else max(np.median(noise) + 12, -50)
-    )
+    threshold = args.threshold if args.threshold is not None else max(np.median(noise) + 12, -50)
     print(
         f"noise floor {np.median(noise):.0f} dBFS, speech threshold {threshold:.0f} dBFS",
         flush=True,
     )
     print("listening — speak a command (Ctrl+C to quit)", flush=True)
 
-    pre_roll: collections.deque[np.ndarray] = collections.deque(
-        maxlen=int(0.3 / BLOCK_S)
-    )
+    pre_roll: collections.deque[np.ndarray] = collections.deque(maxlen=int(0.3 / BLOCK_S))
     clip: list[np.ndarray] = []
     loud_blocks = quiet_blocks = 0
     while True:
@@ -103,9 +95,7 @@ def _vad_loop(
             pre_roll.clear()
 
 
-def _ptt_loop(
-    stream: sd.InputStream, rate: int, args: argparse.Namespace, send: object
-) -> None:
+def _ptt_loop(stream: sd.InputStream, rate: int, args: argparse.Namespace, send: object) -> None:
     block = int(rate * BLOCK_S)
     while True:
         input("press Enter to talk…")
@@ -128,24 +118,14 @@ def _ptt_loop(
 def main() -> int:
     """Capture utterances and print them until interrupted."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument(
-        "--list-devices", action="store_true", help="list microphones and exit"
-    )
+    parser.add_argument("--list-devices", action="store_true", help="list microphones and exit")
     parser.add_argument("--device", type=int, default=None, help="input device index")
     parser.add_argument("--mode", choices=("vad", "ptt"), default="ptt")
     parser.add_argument("--model", default="assets/faster-whisper-base")
-    parser.add_argument(
-        "--languages", default="en,es", help="operator languages, comma-separated"
-    )
-    parser.add_argument(
-        "--wav", type=Path, default=None, help="transcribe this file and exit"
-    )
-    parser.add_argument(
-        "--threshold", type=float, default=None, help="speech level in dBFS"
-    )
-    parser.add_argument(
-        "--silence-s", type=float, default=0.8, help="silence that ends a clip"
-    )
+    parser.add_argument("--languages", default="en,es", help="operator languages, comma-separated")
+    parser.add_argument("--wav", type=Path, default=None, help="transcribe this file and exit")
+    parser.add_argument("--threshold", type=float, default=None, help="speech level in dBFS")
+    parser.add_argument("--silence-s", type=float, default=0.8, help="silence that ends a clip")
     parser.add_argument("--min-speech-s", type=float, default=0.3)
     parser.add_argument("--max-clip-s", type=float, default=10.0)
     args = parser.parse_args()
@@ -156,9 +136,7 @@ def main() -> int:
         for i, d in enumerate(sd.query_devices()):
             if d["max_input_channels"] > 0:
                 api = sd.query_hostapis(d["hostapi"])["name"]
-                print(
-                    f"[{i:2}] {d['name']}  ({api}, {int(d['default_samplerate'])} Hz)"
-                )
+                print(f"[{i:2}] {d['name']}  ({api}, {int(d['default_samplerate'])} Hz)")
         return 0
 
     transcriber = Transcriber(args.model, languages=tuple(args.languages.split(",")))

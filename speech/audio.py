@@ -10,9 +10,7 @@ import numpy as np
 WHISPER_RATE = 16_000
 
 
-def decode_wav(
-    data: bytes, target_rate: int = WHISPER_RATE
-) -> tuple[np.ndarray, float]:
+def decode_wav(data: bytes, target_rate: int = WHISPER_RATE) -> tuple[np.ndarray, float]:
     """Decode 16-bit PCM WAV bytes into mono float32 samples at ``target_rate``.
 
     Multi-channel audio is averaged to mono; other sample rates are resampled
@@ -44,9 +42,7 @@ def decode_wav(
     if rate != target_rate and samples.size:
         n_out = max(1, round(samples.size * target_rate / rate))
         positions = np.linspace(0.0, samples.size - 1, n_out)
-        samples = np.interp(positions, np.arange(samples.size), samples).astype(
-            np.float32
-        )
+        samples = np.interp(positions, np.arange(samples.size), samples).astype(np.float32)
     return samples, duration_s
 
 

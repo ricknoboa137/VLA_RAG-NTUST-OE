@@ -11,10 +11,7 @@ from kinematics.so101 import KinematicsError
 # A grid of gripper-down targets in front of the arm, all inside the measured
 # gripper-down workspace (docs/so101-kinematics.md).
 _TARGETS = [
-    (x, y, z)
-    for x in (0.16, 0.21, 0.26)
-    for y in (-0.10, 0.0, 0.10)
-    for z in (-0.04, 0.0, 0.04)
+    (x, y, z) for x in (0.16, 0.21, 0.26) for y in (-0.10, 0.0, 0.10) for z in (-0.04, 0.0, 0.04)
 ]
 
 
@@ -51,9 +48,7 @@ def test_the_jaws_can_take_any_yaw(yaw_deg: float) -> None:
     """Unlike NTUST's arm, the jaws' direction is free: wrist_roll sets it."""
     solution = so101.solve_down((0.22, 0.05, 0.0), np.radians(yaw_deg))
     grasp = so101.forward(solution.joints_rad)
-    assert abs(np.sin(so101.grasp_yaw(grasp) - np.radians(yaw_deg))) < np.sin(
-        np.radians(1.0)
-    )
+    assert abs(np.sin(so101.grasp_yaw(grasp) - np.radians(yaw_deg))) < np.sin(np.radians(1.0))
 
 
 def test_an_out_of_reach_target_raises() -> None:

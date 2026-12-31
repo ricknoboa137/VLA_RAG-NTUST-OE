@@ -175,18 +175,11 @@ def main() -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
-        "--run",
-        type=Path,
-        required=True,
-        help="runs/metaworld/<run> written by train.py",
+        "--run", type=Path, required=True, help="runs/metaworld/<run> written by train.py"
     )
-    parser.add_argument(
-        "--original", action="store_true", help="evaluate without the frame-0 fix"
-    )
+    parser.add_argument("--original", action="store_true", help="evaluate without the frame-0 fix")
     parser.add_argument("--episodes-per-task", type=int, help="smoke-test override")
-    parser.add_argument(
-        "--tasks", help="comma-separated smoke-test subset of the protocol's tasks"
-    )
+    parser.add_argument("--tasks", help="comma-separated smoke-test subset of the protocol's tasks")
     args = parser.parse_args()
 
     protocol = load_protocol()
@@ -253,9 +246,7 @@ def main() -> int:
         eval_wall_s=eval_wall_s,
         fixed_resets=frame0_fix.FIXED_RESETS["count"],
     )
-    (run / f"result{suffix}.json").write_text(
-        json.dumps(result, indent=2) + "\n", encoding="utf-8"
-    )
+    (run / f"result{suffix}.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     t = result["total"]
     print(
         f"{record['run']}{suffix}: {t['successes']}/{t['episodes']} = "

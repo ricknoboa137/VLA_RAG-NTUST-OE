@@ -87,8 +87,7 @@ def main() -> int:
         )
     if args.out:
         args.out.write_text(
-            json.dumps({"protocol_hash": hashes.pop(), "cells": table}, indent=2)
-            + "\n",
+            json.dumps({"protocol_hash": hashes.pop(), "cells": table}, indent=2) + "\n",
             encoding="utf-8",
         )
     return 0

@@ -11,9 +11,7 @@ from speech.transcribe import Transcriber, rejection_reason
 
 
 def test_a_wav_round_trips_and_is_resampled_to_16_khz() -> None:
-    tone = (0.5 * np.sin(2 * np.pi * 440 * np.arange(44_100) / 44_100)).astype(
-        np.float32
-    )
+    tone = (0.5 * np.sin(2 * np.pi * 440 * np.arange(44_100) / 44_100)).astype(np.float32)
     samples, duration_s = decode_wav(encode_wav(tone, 44_100))
     assert duration_s == pytest.approx(1.0, abs=1e-3)
     assert samples.size == pytest.approx(16_000, abs=2)
@@ -52,14 +50,10 @@ class _Segment:
 class _FakeModel:
     """Stands in for faster-whisper: no model files, same call shapes."""
 
-    def __init__(
-        self, text: str, avg_logprob: float = -0.2, no_speech_prob: float = 0.05
-    ) -> None:
+    def __init__(self, text: str, avg_logprob: float = -0.2, no_speech_prob: float = 0.05) -> None:
         self._segments = [_Segment(text, avg_logprob, no_speech_prob)] if text else []
 
-    def detect_language(
-        self, audio: np.ndarray, vad_filter: bool
-    ) -> tuple[str, float, list]:
+    def detect_language(self, audio: np.ndarray, vad_filter: bool) -> tuple[str, float, list]:
         return "ru", 0.5, [("ru", 0.5), ("en", 0.3), ("es", 0.2)]
 
     def transcribe(self, audio: np.ndarray, **_: object) -> tuple[list[_Segment], None]:
@@ -80,9 +74,7 @@ _CLIP = encode_wav(np.zeros(16_000, dtype=np.float32), 16_000)
 
 def test_the_language_is_chosen_among_the_operators_only() -> None:
     heard = _transcriber(_FakeModel("stop")).transcribe_wav(_CLIP)
-    assert (
-        heard.language == "en"
-    ), "Russian scored highest but is not an operator language"
+    assert heard.language == "en", "Russian scored highest but is not an operator language"
     assert heard.language_probability == pytest.approx(0.3)
     assert heard.intent is IntentKind.STOP and heard.rejected is None
 

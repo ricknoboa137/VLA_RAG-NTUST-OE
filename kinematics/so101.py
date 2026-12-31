@@ -47,9 +47,7 @@ Vector = Sequence[float] | FloatArray
 ARM_JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll")
 
 # joint -> (origin xyz in the parent link, origin rpy, lower, upper), from the URDF.
-_URDF: dict[
-    str, tuple[tuple[float, float, float], tuple[float, float, float], float, float]
-] = {
+_URDF: dict[str, tuple[tuple[float, float, float], tuple[float, float, float], float, float]] = {
     "shoulder_pan": (
         (0.0388353, -8.97657e-09, 0.0624),
         (3.14159, 4.18253e-17, -3.14159),
@@ -190,9 +188,7 @@ def tilt_from_down(grasp: FloatArray) -> float:
 def within_limits(q: Vector) -> bool:
     """Whether every arm joint angle lies inside the URDF's limits."""
     joints = _check_joints(q)
-    return bool(
-        np.all(joints >= LIMITS_RAD[:, 0]) and np.all(joints <= LIMITS_RAD[:, 1])
-    )
+    return bool(np.all(joints >= LIMITS_RAD[:, 0]) and np.all(joints <= LIMITS_RAD[:, 1]))
 
 
 @dataclass(frozen=True)
@@ -326,8 +322,7 @@ def solve_down(
     yaw = default_yaw(target) if yaw_rad is None else float(yaw_rad)
     pan = float(np.arctan2(target[1], target[0] - _URDF["shoulder_pan"][0][0]))
     seeds = [
-        np.array([pan, lift, elbow, np.pi / 2.0 - lift - elbow, 0.0])
-        for lift, elbow in _SEEDS
+        np.array([pan, lift, elbow, np.pi / 2.0 - lift - elbow, 0.0]) for lift, elbow in _SEEDS
     ]
     if seed_rad is not None:
         seeds.insert(0, _check_joints(seed_rad))
