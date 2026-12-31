@@ -49,7 +49,21 @@ from carma_metaworld.smolvla import SmolVLASampler, load_policy
 from carma_metaworld.study import REPO, load_fitted, load_study, protocol_module, study_hash
 from carma_metaworld.uncertainty import LogisticCalibration
 
-SCHEMA_V2 = "carma-metaworld-result/2"
+
+def _schema_module() -> Any:
+    """``training/metaworld/results_schema.py``, the one definition of the results format."""
+    import importlib.util
+    import sys
+
+    name = "metaworld_results_schema"
+    if name not in sys.modules:
+        path = REPO / "training" / "metaworld" / "results_schema.py"
+        spec = importlib.util.spec_from_file_location(name, path)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        spec.loader.exec_module(module)
+    return sys.modules[name]
 
 
 def episode(
@@ -146,6 +160,7 @@ def main() -> int:
 
     study = load_study()
     fitted = load_fitted()
+    schema = _schema_module()
     if "calibration" not in fitted or "boxes" not in fitted:
         raise SystemExit("run carma_metaworld.place_boxes and carma_metaworld.calibrate first")
     base_hash = protocol_module().protocol_hash()
@@ -269,9 +284,13 @@ def main() -> int:
                         "robot_s": sum(e["robot_s"] for e in eps),
                         "operator_s": sum(e["operator_s"] for e in eps),
                         "time_cost_s": sum(e["time_cost_s"] for e in eps),
+                        "episode_success": [e["success"] for e in eps],
+                        "episode_violation": [e["violated"] for e in eps],
+                        "reset_seeds": [e["seed"] for e in eps],
                     }
+                    schema.check_rows([row], schema.SCHEMA_V2)
                     result = {
-                        "schema": SCHEMA_V2,
+                        "schema": schema.SCHEMA_V2,
                         "protocol_hash": phash,
                         "base_protocol_hash": base_hash,
                         "protocol_file": "training/metaworld/carma_study.yaml",
