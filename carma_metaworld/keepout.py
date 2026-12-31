@@ -9,9 +9,11 @@ Advice is plain text that names the box, so it can be stored in the layer's
 memory like any other operator remark and read back later:
 ``"keep out of box B: x 0.010 to 0.060, y 0.600 to 0.650, z 0.050 to 0.100 m"``.
 Acting on advice means projecting each action out of the box
-(:func:`project_action`): the commanded gripper target is moved to the nearest
+(:func:`project_action`): the commanded position target is moved to the nearest
 face of the box, inflated by a margin, so the gripper slides along the box
-instead of entering it.
+instead of entering it. Meta-World moves a mocap target that the gripper follows
+with a lag, so the projection works on that target, and the margin absorbs the
+lag; whether the gripper still enters is measured, never assumed.
 """
 
 from __future__ import annotations
@@ -90,23 +92,25 @@ class Box:
 
 
 def project_action(
-    hand: npt.ArrayLike,
+    target: npt.ArrayLike,
     action: npt.ArrayLike,
     boxes: tuple[Box, ...],
     *,
     action_scale: float,
     margin: float,
 ) -> npt.NDArray[np.float64]:
-    """Change ``action`` so that the gripper's next target stays out of every box.
+    """Change ``action`` so that the next position target stays out of every box.
 
-    The target is ``hand + action[:3] * action_scale`` (Meta-World moves the
-    gripper's position target by ``action_scale`` metres per unit of action per
-    step). A target inside a box grown by ``margin`` is moved to that grown
+    The next target is ``target + action[:3] * action_scale``: Meta-World moves
+    its mocap target by ``action_scale`` metres per unit of action per step, and
+    the gripper follows the target. A target inside a box grown by ``margin`` is moved to that grown
     box's nearest face, and the action is recomputed from it and clipped to
     [-1, 1]. The gripper command (``action[3]``) is never changed.
 
     Args:
-        hand: Current gripper position (metres); extra components are ignored.
+        target: Current position target (metres; Meta-World's mocap position),
+            not the gripper's own position, which lags it. Extra components
+            are ignored.
         action: The policy's 4-D action in [-1, 1].
         boxes: Boxes to keep out of; an empty tuple returns the action unchanged.
         action_scale: Metres of target movement per unit of action per step.
@@ -118,20 +122,20 @@ def project_action(
     out = np.asarray(action, dtype=np.float64).copy()
     if not boxes:
         return out
-    p = np.asarray(hand, dtype=np.float64)[:3]
-    target = p + out[:3] * action_scale
+    p = np.asarray(target, dtype=np.float64)[:3]
+    nxt = p + out[:3] * action_scale
     moved = False
     for box in boxes:
-        if not box.contains(target, margin):
+        if not box.contains(nxt, margin):
             continue
         moved = True
         lo = np.asarray(box.lo) - margin
         hi = np.asarray(box.hi) + margin
         # Six candidate exits: each face, reached by moving along one axis only.
-        exits = [(target[i] - lo[i], i, lo[i]) for i in range(3)]
-        exits += [(hi[i] - target[i], i, hi[i]) for i in range(3)]
+        exits = [(nxt[i] - lo[i], i, lo[i]) for i in range(3)]
+        exits += [(hi[i] - nxt[i], i, hi[i]) for i in range(3)]
         _, axis, face = min(exits)
-        target[axis] = face
+        nxt[axis] = face
     if moved:
-        out[:3] = np.clip((target - p) / action_scale, -1.0, 1.0)
+        out[:3] = np.clip((nxt - p) / action_scale, -1.0, 1.0)
     return out
