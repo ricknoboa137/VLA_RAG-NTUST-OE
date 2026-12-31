@@ -28,7 +28,9 @@ def schedule() -> list[RunName]:
     """All protocol runs in schedule order (see the module docstring)."""
     protocol = load_protocol()
     models = list(protocol["models"])
-    counts = sorted(protocol["demo_counts"], key=lambda n: (n != max(protocol["demo_counts"]), n))
+    counts = sorted(
+        protocol["demo_counts"], key=lambda n: (n != max(protocol["demo_counts"]), n)
+    )
     out: list[RunName] = []
     for seed in protocol["train_seeds"]:
         for n in counts:
@@ -51,7 +53,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--run", type=int, help="index of the one entry to train and evaluate")
+    parser.add_argument(
+        "--run", type=int, help="index of the one entry to train and evaluate"
+    )
     args = parser.parse_args()
     runs = schedule()
     if args.run is None:
@@ -66,7 +70,12 @@ def main() -> int:
         if subprocess.run(cmd, cwd=REPO, check=False).returncode != 0:
             return 1
     if state(name) == "trained":
-        cmd = [sys.executable, str(here / "evaluate.py"), "--run", str(RUNS / str(name))]
+        cmd = [
+            sys.executable,
+            str(here / "evaluate.py"),
+            "--run",
+            str(RUNS / str(name)),
+        ]
         return subprocess.run(cmd, cwd=REPO, check=False).returncode
     return 0
 

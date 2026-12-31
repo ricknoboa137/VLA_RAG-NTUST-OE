@@ -30,7 +30,14 @@ LOG_LINE = re.compile(
     r"step:(\d+K?) smpl:(\S+) .*?loss:([\d.]+) grdn:([\d.]+) lr:([\d.e+-]+) "
     r"updt_s:([\d.]+) data_s:([\d.]+)"
 )
-PACKAGES = ("torch", "torchvision", "torchcodec", "lerobot", "transformers", "accelerate")
+PACKAGES = (
+    "torch",
+    "torchvision",
+    "torchcodec",
+    "lerobot",
+    "transformers",
+    "accelerate",
+)
 
 
 def _git(*args: str) -> str:
@@ -59,7 +66,9 @@ def _environment() -> dict[str, object]:
         "packages": {name: md.version(name) for name in PACKAGES},
         "cuda": torch.version.cuda,
         "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
-        "gpu_total_gib": round(torch.cuda.get_device_properties(0).total_memory / 2**30, 2)
+        "gpu_total_gib": round(
+            torch.cuda.get_device_properties(0).total_memory / 2**30, 2
+        )
         if torch.cuda.is_available()
         else None,
         "driver": driver or None,
@@ -80,7 +89,9 @@ def _curve(log: Path, dest: Path) -> int:
         rows = [(str((i + 1) * freq), *r[1:]) for i, r in enumerate(rows)]
     with dest.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.writer(fh)
-        writer.writerow(["step", "samples", "loss", "grad_norm", "lr", "updt_s", "data_s"])
+        writer.writerow(
+            ["step", "samples", "loss", "grad_norm", "lr", "updt_s", "data_s"]
+        )
         writer.writerows(rows)
     return len(rows)
 
@@ -88,9 +99,15 @@ def _curve(log: Path, dest: Path) -> int:
 def main() -> int:
     """Create the dated results folder and print its path."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--label", required=True, help="short kebab-case name of the record")
-    parser.add_argument("--json", type=Path, nargs="*", default=[], help="result files to copy")
-    parser.add_argument("--log", type=Path, nargs="*", default=[], help="lerobot-train logs")
+    parser.add_argument(
+        "--label", required=True, help="short kebab-case name of the record"
+    )
+    parser.add_argument(
+        "--json", type=Path, nargs="*", default=[], help="result files to copy"
+    )
+    parser.add_argument(
+        "--log", type=Path, nargs="*", default=[], help="lerobot-train logs"
+    )
     parser.add_argument("--date", default=dt.date.today().isoformat())
     parser.add_argument("--out", type=Path, default=ROOT / "training" / "results")
     args = parser.parse_args()
@@ -106,7 +123,10 @@ def main() -> int:
         print(f"{log.name}: {n} logged steps")
     print(dest.relative_to(ROOT).as_posix())
     if env["dirty"]:
-        print("note: working tree is dirty; say which commit holds the code", file=sys.stderr)
+        print(
+            "note: working tree is dirty; say which commit holds the code",
+            file=sys.stderr,
+        )
     return 0
 
 

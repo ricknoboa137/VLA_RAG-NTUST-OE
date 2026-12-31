@@ -48,7 +48,9 @@ def build_split(protocol: dict[str, Any]) -> dict[str, Any]:
     by_instruction = {v: k for k, v in instructions.items()}
     rows: list[dict[str, Any]] = []
     for meta in sorted((root / "meta" / "episodes").glob("*/*.parquet")):
-        for row in pq.read_table(meta, columns=["episode_index", "tasks", "length"]).to_pylist():
+        for row in pq.read_table(
+            meta, columns=["episode_index", "tasks", "length"]
+        ).to_pylist():
             task = by_instruction.get(row["tasks"][0])
             if task is not None:
                 rows.append(
@@ -79,7 +81,9 @@ def build_split(protocol: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"N={n} exceeds demos_per_task={per_task}")
         picked: list[int] = []
         for task in protocol["tasks"]:
-            picked.extend([e["local_episode"] for e in episodes if e["task"] == task][:n])
+            picked.extend(
+                [e["local_episode"] for e in episodes if e["task"] == task][:n]
+            )
         episodes_for_n[str(n)] = sorted(picked)
 
     return {

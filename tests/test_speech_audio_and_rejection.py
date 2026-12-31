@@ -6,7 +6,8 @@ import numpy as np
 import pytest
 
 from speech.audio import decode_wav, encode_wav
-from speech.transcribe import rejection_reason
+from speech.intents import IntentKind
+from speech.transcribe import Transcriber, rejection_reason
 
 
 def test_a_wav_round_trips_and_is_resampled_to_16_khz() -> None:
@@ -37,3 +38,59 @@ def test_rejection_reason(
     text: str, avg_logprob: float | None, no_speech: float | None, expected: str | None
 ) -> None:
     assert rejection_reason(text, avg_logprob, no_speech) == expected
+
+
+class _Segment:
+    def __init__(self, text: str, avg_logprob: float, no_speech_prob: float) -> None:
+        self.text, self.avg_logprob, self.no_speech_prob = (
+            text,
+            avg_logprob,
+            no_speech_prob,
+        )
+
+
+class _FakeModel:
+    """Stands in for faster-whisper: no model files, same call shapes."""
+
+    def __init__(
+        self, text: str, avg_logprob: float = -0.2, no_speech_prob: float = 0.05
+    ) -> None:
+        self._segments = [_Segment(text, avg_logprob, no_speech_prob)] if text else []
+
+    def detect_language(
+        self, audio: np.ndarray, vad_filter: bool
+    ) -> tuple[str, float, list]:
+        return "ru", 0.5, [("ru", 0.5), ("en", 0.3), ("es", 0.2)]
+
+    def transcribe(self, audio: np.ndarray, **_: object) -> tuple[list[_Segment], None]:
+        return self._segments, None
+
+
+def _transcriber(model: _FakeModel, language: str = "auto") -> Transcriber:
+    t = Transcriber.__new__(Transcriber)
+    t._model = model  # noqa: SLF001
+    t._languages = ("en", "es")  # noqa: SLF001
+    t._forced = None if language == "auto" else language  # noqa: SLF001
+    t._min_avg_logprob, t._max_no_speech_prob = -1.0, 0.6  # noqa: SLF001
+    return t
+
+
+_CLIP = encode_wav(np.zeros(16_000, dtype=np.float32), 16_000)
+
+
+def test_the_language_is_chosen_among_the_operators_only() -> None:
+    heard = _transcriber(_FakeModel("stop")).transcribe_wav(_CLIP)
+    assert (
+        heard.language == "en"
+    ), "Russian scored highest but is not an operator language"
+    assert heard.language_probability == pytest.approx(0.3)
+    assert heard.intent is IntentKind.STOP and heard.rejected is None
+
+
+def test_a_forced_language_and_a_rejected_clip() -> None:
+    forced = _transcriber(_FakeModel("alto"), language="es").transcribe_wav(_CLIP)
+    assert forced.language == "es" and forced.language_probability == 1.0
+    silent = _transcriber(_FakeModel("")).transcribe_wav(_CLIP)
+    assert silent.rejected == "no_speech" and silent.intent is IntentKind.NONE
+    unsure = _transcriber(_FakeModel("hello", avg_logprob=-1.5)).transcribe_wav(_CLIP)
+    assert unsure.rejected == "low_confidence" and unsure.intent is IntentKind.NONE

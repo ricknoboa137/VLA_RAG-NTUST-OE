@@ -104,7 +104,9 @@ def _install_split(split_path: Path) -> list[int]:
     def make_with_train_stats(cfg: Any) -> Any:
         dataset, eval_dataset = original(cfg)
         replaced = _train_only_stats(dataset, episodes)
-        print(f"split {split_path}: {len(episodes)} episodes, train-only stats for {replaced}")
+        print(
+            f"split {split_path}: {len(episodes)} episodes, train-only stats for {replaced}"
+        )
         return dataset, eval_dataset
 
     lerobot_train.make_train_eval_datasets = make_with_train_stats
@@ -121,7 +123,9 @@ def _install_fast_columns() -> None:
         dataset, eval_dataset = original(cfg)
         for ds in (dataset, eval_dataset):
             if ds is not None and not lerobot_fast_columns.install(ds):
-                raise RuntimeError(f"--fast-columns: unexpected reader {type(ds.reader)}")
+                raise RuntimeError(
+                    f"--fast-columns: unexpected reader {type(ds.reader)}"
+                )
         print("fast-columns: action chunks read column by column")
         return dataset, eval_dataset
 
@@ -141,9 +145,12 @@ def main() -> int:
     limit_arg = _pop_arg(sys.argv, "--vram-limit-gib")
     total_gib = torch.cuda.get_device_properties(0).total_memory / 2**30
     if limit_arg is not None:
-        torch.cuda.set_per_process_memory_fraction(min(1.0, float(limit_arg) / total_gib))
+        torch.cuda.set_per_process_memory_fraction(
+            min(1.0, float(limit_arg) / total_gib)
+        )
     output_dir = next(
-        (Path(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--output_dir=")), None
+        (Path(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--output_dir=")),
+        None,
     )
     if out is None and output_dir is not None:
         out = output_dir.parent / f"{output_dir.name}.measure.json"

@@ -67,7 +67,9 @@ def _positions(sawyer: Any) -> np.ndarray:
 
 def _visible_obs(sawyer: Any) -> np.ndarray:
     """Hand, gripper, objects and goal as the policy-facing observation computes them."""
-    return np.concatenate([sawyer._get_curr_obs_combined_no_goal(), sawyer._get_pos_goal()])
+    return np.concatenate(
+        [sawyer._get_curr_obs_combined_no_goal(), sawyer._get_pos_goal()]
+    )
 
 
 def _shift(sawyer: Any) -> tuple[float, float]:
@@ -117,7 +119,9 @@ def check_task(
                 "task": task,
                 "seed": seed,
                 "qpos_equal": qpos_equal,
-                "agent_pos_diff_m": float(np.abs(obs_o["agent_pos"] - obs_f["agent_pos"]).max()),
+                "agent_pos_diff_m": float(
+                    np.abs(obs_o["agent_pos"] - obs_f["agent_pos"]).max()
+                ),
                 "image_changed_frac": float(changed),
                 "rollout_state_diff_m": "",
                 "rollout_image_changed_frac": "",
@@ -142,7 +146,8 @@ def check_task(
                     )
                     state_diff = max(state_diff, float(body_diff.max()))
                     image_diff = max(
-                        image_diff, float(np.any(o["pixels"] != f["pixels"], axis=2).mean())
+                        image_diff,
+                        float(np.any(o["pixels"] != f["pixels"], axis=2).mean()),
                     )
                 row["rollout_state_diff_m"] = state_diff
                 row["rollout_image_changed_frac"] = image_diff
@@ -200,7 +205,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--out", type=Path, required=True, help="output path without extension")
+    parser.add_argument(
+        "--out", type=Path, required=True, help="output path without extension"
+    )
     parser.add_argument("--rollout-seeds", type=int, default=3)
     parser.add_argument("--rollout-steps", type=int, default=30)
     args = parser.parse_args()
@@ -228,7 +235,9 @@ def main() -> int:
     summary["seeds"] = seeds
     summary["rollout_seeds_per_task"] = args.rollout_seeds
     summary["rollout_steps"] = args.rollout_steps
-    args.out.with_suffix(".json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    args.out.with_suffix(".json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+    )
     print(f"affected: {summary['affected_tasks']}; fix verified: {summary['ok']}")
     return 0 if summary["ok"] else 1
 

@@ -71,6 +71,10 @@ as a steering command. Stop always wins.
   and take the next usable utterance of any intent, timing the wait. The time
   from question to answer is the measurement; see `docs/carma-overview.md`.
 
+## As a ROS 2 node
+
+`ros2/carma_voice/` wraps the same `Transcriber` as an `ament_python` package: it listens for WAV clips on `<prefix>/operator/audio` (MQTT) and publishes the result as JSON on `<prefix>/operator/utterance` and `/carma/operator/utterance`. Build and run steps and the message format are in `ros2/carma_voice/README.md`.
+
 ## Safety
 
 Recognition takes a noticeable fraction of a second and can mishear. It is **not**

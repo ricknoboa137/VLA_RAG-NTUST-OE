@@ -59,6 +59,9 @@ class Heard:
     rejected: str | None
     audio_s: float
     latency_s: float
+    language_probability: float = 1.0
+    avg_logprob: float | None = None
+    no_speech_prob: float | None = None
 
 
 class Transcriber:
@@ -101,20 +104,22 @@ class Transcriber:
         self._min_avg_logprob = min_avg_logprob
         self._max_no_speech_prob = max_no_speech_prob
 
-    def _pick_language(self, samples: np.ndarray) -> str:
+    def _pick_language(self, samples: np.ndarray) -> tuple[str, float]:
+        """Most probable language among the operator's languages, with its probability."""
         if self._forced is not None:
-            return self._forced
+            return self._forced, 1.0
         _, _, all_probs = self._model.detect_language(audio=samples, vad_filter=True)
         allowed = [(code, prob) for code, prob in all_probs if code in self._languages]
-        return (
-            max(allowed, key=lambda item: item[1])[0] if allowed else self._languages[0]
-        )
+        if not allowed:
+            return self._languages[0], 0.0
+        code, prob = max(allowed, key=lambda item: item[1])
+        return code, float(prob)
 
     def transcribe_wav(self, wav_bytes: bytes) -> Heard:
         """Transcribe one 16-bit PCM WAV clip."""
         started = time.monotonic()
         samples, audio_s = decode_wav(wav_bytes)
-        language = self._pick_language(samples)
+        language, language_prob = self._pick_language(samples)
         segments, _info = self._model.transcribe(
             samples,
             language=language,
@@ -141,4 +146,7 @@ class Transcriber:
             rejected=rejected,
             audio_s=audio_s,
             latency_s=time.monotonic() - started,
+            language_probability=language_prob,
+            avg_logprob=avg,
+            no_speech_prob=no_speech,
         )

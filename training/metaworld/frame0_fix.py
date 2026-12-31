@@ -61,7 +61,9 @@ def forward_observation(sawyer: Any) -> np.ndarray:
     return obs
 
 
-def _fixed_reset(self: Any, seed: int | None = None, **kwargs: Any) -> tuple[Any, dict[str, Any]]:
+def _fixed_reset(
+    self: Any, seed: int | None = None, **kwargs: Any
+) -> tuple[Any, dict[str, Any]]:
     _observation, info = _ORIGINAL["reset"](self, seed=seed, **kwargs)
     raw = forward_observation(self._env)
     FIXED_RESETS["count"] += 1
