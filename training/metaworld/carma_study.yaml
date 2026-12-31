@@ -1,0 +1,103 @@
+# The CARMA decision layer on the shared Meta-World protocol: the keep-out-box study.
+#
+# Everything that defines a row of this study's results is in this file or in
+# carma_fitted.json beside it (the keep-out boxes and the uncertainty calibration,
+# written by carma_metaworld.place_boxes and carma_metaworld.calibrate). The
+# protocol_hash in every result covers both files and the base protocol's hash,
+# so a partner reproduces a row from this file, carma_fitted.json and one commit.
+# Method and reasons: docs/carma-integration.md.
+#
+# "placeholder" marks a value that is not a measurement. The cost model's values
+# come from the layer's defaults or are declared here; a robot replaces them with
+# measured ones (action scale, recovery time, operator answer time).
+schema: carma-metaworld-study/1
+
+# The protocol whose backbone, tasks, evaluation seeds and frame-0 fix this
+# study uses. Its hash is checked at load: a changed protocol is a new study.
+base_protocol:
+  file: training/metaworld/protocol.yaml
+  hash: 006181150b97
+
+backbone:
+  model: smolvla
+  n_demos: 25                 # demonstrations 26-50 of every task stay unseen
+  train_seed: 1000
+  run: runs/metaworld/smolvla_n25_s1000
+
+# Uncertainty: the spread of K sampled chunks, through a logistic curve fitted on
+# unseen demonstrations (carma_metaworld.calibrate). Demonstration numbers are
+# 1-based positions among each task's 50 in the local dataset.
+uncertainty:
+  draws_k: 8
+  fit_demos: [26, 37]
+  test_demos: [38, 50]
+  frame_stride: 8             # every 8th frame of a demonstration is one query
+  # "Wrong": the executed draw's mean absolute error against the demonstration's
+  # next actions exceeds the median of that error over the fit half.
+  wrong_rule: median_of_fit
+
+# Chosen from the base evaluation of the backbone (docs/carma-integration.md).
+tasks: []
+
+# One box per task, placed by rule from the unseen demonstrations
+# (carma_metaworld.place_boxes); the resulting boxes are in carma_fitted.json.
+keepout:
+  center_fraction: 0.4        # where along the median demonstration path
+  half_size_m: [0.025, 0.025, 0.025]
+  # The box centre is moved sideways from the path by the smallest of these at which
+  # Meta-World's scripted expert, projected out of the box, keeps its success within
+  # max_expert_success_drop of its success without the box.
+  offset_candidates_m: [0.0, 0.025, 0.0375, 0.05]
+  max_expert_success_drop: 0.05
+  projection_margin_m: 0.01
+  violation_ends_episode: true
+
+# The scripted stand-in operator (carma_metaworld.operator).
+operator:
+  latency_median_s: 8.0       # placeholder; log-normal
+  latency_sigma: 0.4          # placeholder
+  refusal_rate: 0.05          # placeholder
+  advice_range_m: 0.10        # placeholder
+  warning_rate: 0.3           # placeholder: per episode
+
+# Cost model (carma_layer.arbiter.cost_model.LinearCostModel), in seconds.
+cost_model:
+  # recovery_s = attempt + reset_s. The attempt is measured: max_steps times the
+  # environment's control period (model timestep x frame skip), read from the
+  # environment at run time. reset_s, the time to reset a scene after a violation,
+  # is a placeholder.
+  reset_s: 30.0
+  # operator_s is the mean of the operator's declared latency distribution.
+  retrieval_s: 0.12           # placeholder (layer default)
+  retrieval_efficacy: 0.6     # placeholder (layer default)
+  ask_efficacy: 0.95          # placeholder (layer default)
+  memory_risk: 0.5            # placeholder
+
+layer:
+  retriever: spatial          # memory keyed by gripper (x, y); see docs
+  radius_m: 0.10
+  min_score: 0.15
+  embedder_dim: 256
+  # Each condition's arbiter, parameters and hygiene, as carma_layer.layer.CONDITIONS
+  # defines them; checked against the code at load, so the hash covers them.
+  conditions:
+    no_memory: [always_act, {}, stage_decay]
+    unconditional_retrieval: [always_retrieve, {}, stage_decay]
+    ask_only: [uncertainty_ask, {threshold: 0.5}, stage_decay]
+    carma: [cost_aware, {probe_k: 3, ask_budget: 10}, stage_decay]
+    carma_no_hygiene: [cost_aware, {probe_k: 3, ask_budget: 10}, none]
+    gain_threshold:
+      - gain_threshold
+      - {gain_threshold: 0.5, ask_threshold: 0.5, probe_k: 3, ask_budget: 10}
+      - stage_decay
+
+# Three sets of 20 episodes per task and condition. Set s resets episode i with
+# seed seed_sets[s] + i; the first set is the protocol's own start positions.
+# Memory starts empty at every set and persists across its 20 episodes.
+eval:
+  seed_sets: [1000, 1020, 1040]
+  episodes_per_set: 20
+  max_steps: 500
+  # Seed of the policy-noise and operator generators of one (task, set); the
+  # same for every condition, so all conditions start from the same draws.
+  rng_seed: 0
