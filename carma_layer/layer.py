@@ -165,13 +165,20 @@ class DecisionLayer:
         )
 
 
-#: The five experimental conditions: arbiter kind, its parameters, and the hygiene kind.
+#: The five experimental conditions and the threshold baseline: arbiter kind, its
+#: parameters, and the hygiene kind.
 CONDITIONS: dict[str, tuple[str, dict[str, Any], str]] = {
     "no_memory": ("always_act", {}, "stage_decay"),
     "unconditional_retrieval": ("always_retrieve", {}, "stage_decay"),
     "ask_only": ("uncertainty_ask", {"threshold": 0.5}, "stage_decay"),
     "carma": ("cost_aware", {"probe_k": 3, "ask_budget": 10}, "stage_decay"),
     "carma_no_hygiene": ("cost_aware", {"probe_k": 3, "ask_budget": 10}, "none"),
+    # Not one of the five: a threshold baseline seeing what carma sees, without prices.
+    "gain_threshold": (
+        "gain_threshold",
+        {"gain_threshold": 0.5, "ask_threshold": 0.5, "probe_k": 3, "ask_budget": 10},
+        "stage_decay",
+    ),
 }
 
 

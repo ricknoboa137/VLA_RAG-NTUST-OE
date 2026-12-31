@@ -52,12 +52,20 @@ recover from a failed attempt) and `operator_s` (time from question to answer).
 `memory_risk` (the chance a remembered warning here still marks a real risk) is a
 stated placeholder, not an estimate.
 
+### A threshold baseline
+
+`condition="gain_threshold"` is not one of the five: it sees what `carma` sees
+(the memory probe and the uncertainty) but uses no prices. It retrieves when the
+probe's best score reaches 0.5, otherwise asks when the uncertainty reaches 0.5
+(within the same ask budget), otherwise acts. Comparing it with `carma` isolates
+what the pricing adds over fixed thresholds on the same information.
+
 ## The pieces
 
 | Path | What it is |
 |---|---|
-| `carma_layer/layer.py` | `DecisionLayer.step` and `build_layer`; the five conditions are five arbiters on the same loop |
-| `carma_layer/arbiter/` | `cost_model.py` (the table above) and `policies.py` (the four arbiters) |
+| `carma_layer/layer.py` | `DecisionLayer.step` and `build_layer`; the five conditions (and a threshold baseline) are arbiters on the same loop |
+| `carma_layer/arbiter/` | `cost_model.py` (the table above) and `policies.py` (the arbiters) |
 | `carma_layer/memory/` | Embedder (offline hashing; a sentence-transformer is optional), in-memory store, similarity and spatial retrievers, hygiene (staleness from stage, age and distance) |
 | `carma_layer/operator/scripted.py` | A reproducible stand-in operator: answers after a sampled latency, optionally volunteers advice |
 | `carma_layer/types/` | The dataclasses and protocols shared by all of it |

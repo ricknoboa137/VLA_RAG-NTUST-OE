@@ -2,11 +2,24 @@
 
 from __future__ import annotations
 
+import numpy as np
 import pytest
 
 from carma_layer.arbiter.cost_model import LinearCostModel
-from carma_layer.arbiter.policies import AlwaysAct, AlwaysRetrieve, UncertaintyAsk
-from carma_layer.types.core import Choice, Observation
+from carma_layer.arbiter.policies import (
+    AlwaysAct,
+    AlwaysRetrieve,
+    GainThresholdArbiter,
+    UncertaintyAsk,
+)
+from carma_layer.types.core import (
+    Choice,
+    MemoryEntry,
+    Observation,
+    PhenologyStage,
+    Pose,
+    RetrievalResult,
+)
 
 
 def test_acting_is_free_when_certain() -> None:
@@ -81,3 +94,59 @@ def test_remembered_warnings_raise_the_risk_of_acting_blind() -> None:
 def test_memory_risk_must_be_a_probability() -> None:
     with pytest.raises(ValueError):
         LinearCostModel(memory_risk=1.5)
+
+
+class _Probe:
+    """A retriever stand-in whose probe returns one fixed score."""
+
+    def __init__(self, score: float) -> None:
+        self.score = score
+
+    def retrieve(self, obs: Observation, k: int) -> RetrievalResult:
+        if self.score <= 0.0:
+            return RetrievalResult(entries=(), scores=(), latency_s=0.0)
+        entry = MemoryEntry(
+            entry_id="e0",
+            text="keep out",
+            embedding=np.zeros(4, dtype=np.float32),
+            pose=Pose(0.0, 0.0, 0.0),
+            created_at=0.0,
+            stage=PhenologyStage.VEGETATIVE,
+            provenance="op",
+        )
+        return RetrievalResult(entries=(entry,), scores=(self.score,), latency_s=0.0)
+
+
+def _gain_arbiter(score: float, **params: float) -> GainThresholdArbiter:
+    arbiter = GainThresholdArbiter(**params)  # type: ignore[arg-type]
+    arbiter.bind(LinearCostModel(), _Probe(score))  # type: ignore[arg-type]
+    return arbiter
+
+
+@pytest.mark.parametrize(
+    ("score", "uncertainty", "expected"),
+    [
+        (0.6, 0.9, Choice.RETRIEVE),  # a strong match wins even when unsure
+        (0.4, 0.9, Choice.ASK),
+        (0.4, 0.2, Choice.ACT),
+        (0.0, 0.5, Choice.ASK),  # thresholds are inclusive
+        (0.5, 0.0, Choice.RETRIEVE),
+    ],
+)
+def test_gain_threshold_baseline(
+    score: float, uncertainty: float, expected: Choice, observation: Observation
+) -> None:
+    assert _gain_arbiter(score).decide(observation, uncertainty).choice is expected
+
+
+def test_gain_threshold_baseline_respects_its_ask_budget(observation: Observation) -> None:
+    arbiter = _gain_arbiter(0.0, ask_budget=2)
+    choices = []
+    for _ in range(3):
+        choice = arbiter.decide(observation, 0.9).choice
+        if choice is Choice.ASK:
+            arbiter.note_ask()
+        choices.append(choice)
+    assert choices == [Choice.ASK, Choice.ASK, Choice.ACT]
+    arbiter.reset()
+    assert arbiter.decide(observation, 0.9).choice is Choice.ASK

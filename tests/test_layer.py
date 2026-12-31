@@ -113,6 +113,7 @@ def test_conditions_and_bad_names() -> None:
         "ask_only",
         "carma",
         "carma_no_hygiene",
+        "gain_threshold",
     }
     with pytest.raises(ValueError, match="unknown condition"):
         build_layer(UnsurePolicy(), Operator(), "nonsense")
