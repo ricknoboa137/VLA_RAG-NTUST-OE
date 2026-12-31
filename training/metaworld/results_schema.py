@@ -1,10 +1,19 @@
 """The results file every evaluation writes, and the interval used to report it.
 
-One JSON file per evaluated checkpoint, schema ``carma-metaworld-result/1``,
-documented in ``docs/metaworld-collaboration.md``. Its ``rows`` are flat, one
-per task, with the fields both labs need to merge results into one table
-(task, model, N demos, seed, successes, episodes, success rate, wall-clock,
-protocol hash, lab, setting); everything else in the file is provenance.
+One JSON file per evaluated checkpoint or study run, documented in
+``docs/metaworld-collaboration.md`` and ``docs/carma-integration.md``. Its
+``rows`` are flat, with the fields both labs need to merge results into one
+table; everything else in the file is provenance.
+
+- ``carma-metaworld-result/1``: one row per task of a plain protocol evaluation
+  (task, model, N demos, seed, successes, episodes, success rate, wall-clock,
+  protocol hash, lab, setting).
+- ``carma-metaworld-result/2``: version 1's fields plus the decision layer's:
+  ``condition``, ``asks``, ``retrieves``, ``zone_violations`` (episodes that
+  entered the keep-out box), ``robot_s``, ``operator_s`` and ``time_cost_s``
+  (seconds summed over the row's episodes). One row per task, condition and
+  seed set. A version-1 row reads as a version-2 row with condition
+  ``policy_only`` and no layer counts (:func:`as_v2`).
 
 This is a proposal: NTUST's own format is to be matched once they send it
 (see the collaboration doc), and the schema version is bumped when it changes.
@@ -16,6 +25,7 @@ import math
 from typing import Any
 
 SCHEMA = "carma-metaworld-result/1"
+SCHEMA_V2 = "carma-metaworld-result/2"
 ROW_FIELDS = (
     "lab",
     "setting",
@@ -32,6 +42,18 @@ ROW_FIELDS = (
     "protocol_hash",
     "smoke",
 )
+LAYER_FIELDS = (
+    "condition",
+    "asks",
+    "retrieves",
+    "zone_violations",
+    "robot_s",
+    "operator_s",
+    "time_cost_s",
+)
+ROW_FIELDS_V2 = ROW_FIELDS + LAYER_FIELDS
+#: The condition of a row that ran the policy alone, without the layer.
+POLICY_ONLY = "policy_only"
 
 
 def wilson(successes: int, n: int, z: float = 1.959964) -> tuple[float, float]:
@@ -51,13 +73,31 @@ def diff_interval(s1: int, n1: int, s2: int, n2: int, z: float = 1.959964) -> tu
     return (p1 - p2, z * math.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2))
 
 
-def check_rows(rows: list[dict[str, Any]]) -> None:
-    """Raise if a row lacks a field or its rate does not match its counts."""
+def check_rows(rows: list[dict[str, Any]], schema: str = SCHEMA) -> None:
+    """Raise if a row lacks a field of ``schema`` or its counts are inconsistent."""
+    fields = ROW_FIELDS_V2 if schema == SCHEMA_V2 else ROW_FIELDS
+    if schema not in (SCHEMA, SCHEMA_V2):
+        raise ValueError(f"unknown results schema {schema!r}")
     for row in rows:
-        missing = [f for f in ROW_FIELDS if f not in row]
+        missing = [f for f in fields if f not in row]
         if missing:
             raise ValueError(f"row for {row.get('task')} lacks {missing}")
         if row["episodes"] and abs(row["success_rate"] - row["successes"] / row["episodes"]) > 1e-9:
             raise ValueError(
                 f"row for {row['task']}: success_rate does not match successes/episodes"
             )
+        if schema == SCHEMA_V2:
+            for key in ("asks", "retrieves", "zone_violations"):
+                if row[key] is not None and not 0 <= row[key]:
+                    raise ValueError(f"row for {row['task']}: negative {key}")
+            if row["zone_violations"] is not None and row["zone_violations"] > row["episodes"]:
+                raise ValueError(f"row for {row['task']}: more violating episodes than episodes")
+
+
+def as_v2(row: dict[str, Any]) -> dict[str, Any]:
+    """A version-1 row as a version-2 row: condition ``policy_only``, no layer counts."""
+    out = dict(row)
+    out.setdefault("condition", POLICY_ONLY)
+    for key in LAYER_FIELDS[1:]:
+        out.setdefault(key, None)
+    return out
