@@ -1,4 +1,4 @@
-"""The four arbiters that define the experimental conditions.
+"""The arbiters that define the experimental conditions.
 
 Each experimental condition names one of these.
 """
@@ -127,5 +127,71 @@ class CostAwareArbiter:
             rationale=(
                 f"u={uncertainty:.2f} gain={expected_gain:.2f} risk={risk:.2f} "
                 f"asks={self._asks_used}/{self._ask_budget}"
+            ),
+        )
+
+
+@ARBITERS.register("gain_threshold")
+class GainThresholdArbiter:
+    """A plain threshold baseline: retrieve where memory matches, ask when unsure.
+
+    No prices: RETRIEVE when the memory probe's best score reaches
+    ``gain_threshold``, otherwise ASK when the uncertainty reaches
+    ``ask_threshold`` (within ``ask_budget``), otherwise ACT. It sees exactly
+    what the cost-aware arbiter sees, so the difference between the two is the
+    pricing, not the information.
+
+    Args:
+        gain_threshold: Probe score in ``[0, 1]`` from which memory is used.
+        ask_threshold: Uncertainty in ``[0, 1]`` from which the operator is asked.
+        probe_k: How many entries the probe looks at.
+        ask_budget: Maximum queries per episode.
+    """
+
+    def __init__(
+        self,
+        gain_threshold: float = 0.5,
+        ask_threshold: float = 0.5,
+        probe_k: int = 3,
+        ask_budget: int = 10,
+    ) -> None:
+        self._gain_threshold = gain_threshold
+        self._ask_threshold = ask_threshold
+        self._probe_k = probe_k
+        self._ask_budget = ask_budget
+        self._asks_used = 0
+        self._retriever: Retriever | None = None
+
+    def bind(self, cost_model: CostModel, retriever: Retriever) -> None:
+        """Attach the retriever. The cost model is accepted and not used."""
+        self._retriever = retriever
+
+    def reset(self) -> None:
+        """Clear the per-episode ask budget."""
+        self._asks_used = 0
+
+    def note_ask(self) -> None:
+        """Record that a query was actually issued."""
+        self._asks_used += 1
+
+    def decide(self, obs: Observation, uncertainty: float) -> Decision:
+        """Retrieve on a strong memory match, else ask when unsure, else act."""
+        if self._retriever is None:
+            msg = "arbiter used before bind()"
+            raise RuntimeError(msg)
+        gain = self._retriever.retrieve(obs, self._probe_k).best_score
+        if gain >= self._gain_threshold:
+            choice = Choice.RETRIEVE
+        elif uncertainty >= self._ask_threshold and self._asks_used < self._ask_budget:
+            choice = Choice.ASK
+        else:
+            choice = Choice.ACT
+        costs = {c: (0.0 if c is choice else float("inf")) for c in Choice}
+        return Decision(
+            choice=choice,
+            costs=costs,
+            rationale=(
+                f"gain={gain:.2f} vs {self._gain_threshold:.2f}, u={uncertainty:.2f} vs "
+                f"{self._ask_threshold:.2f}, asks={self._asks_used}/{self._ask_budget}"
             ),
         )

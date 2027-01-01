@@ -1,0 +1,1859 @@
+{
+ "schema": "carma-metaworld-result/2",
+ "protocol_hash": "3fd5ec897dd8",
+ "base_protocol_hash": "006181150b97",
+ "protocol_file": "training/metaworld/carma_study.yaml",
+ "smoke": false,
+ "study": {
+  "schema": "carma-metaworld-study/1",
+  "base_protocol": {
+   "file": "training/metaworld/protocol.yaml",
+   "hash": "006181150b97"
+  },
+  "backbone": {
+   "model": "smolvla",
+   "n_demos": 25,
+   "train_seed": 1000,
+   "run": "runs/metaworld/smolvla_n25_s1000"
+  },
+  "uncertainty": {
+   "draws_k": 8,
+   "fit_demos": [
+    26,
+    37
+   ],
+   "test_demos": [
+    38,
+    50
+   ],
+   "frame_stride": 8,
+   "wrong_rule": "median_of_fit"
+  },
+  "tasks": [
+   "reach-v3",
+   "drawer-open-v3",
+   "door-open-v3",
+   "assembly-v3"
+  ],
+  "keepout": {
+   "center_fraction": 0.4,
+   "half_size_m": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "offset_candidates_m": [
+    0.0,
+    0.025,
+    0.0375,
+    0.05
+   ],
+   "max_expert_success_drop": 0.05,
+   "projection_margin_m": 0.01,
+   "violation_ends_episode": true
+  },
+  "operator": {
+   "latency_median_s": 8.0,
+   "latency_sigma": 0.4,
+   "refusal_rate": 0.05,
+   "advice_range_m": 0.1,
+   "warning_rate": 0.3
+  },
+  "cost_model": {
+   "reset_s": 30.0,
+   "retrieval_s": 0.12,
+   "retrieval_efficacy": 0.6,
+   "ask_efficacy": 0.95,
+   "memory_risk": 0.5
+  },
+  "layer": {
+   "retriever": "spatial",
+   "radius_m": 0.1,
+   "min_score": 0.15,
+   "embedder_dim": 256,
+   "conditions": {
+    "no_memory": [
+     "always_act",
+     {},
+     "stage_decay"
+    ],
+    "unconditional_retrieval": [
+     "always_retrieve",
+     {},
+     "stage_decay"
+    ],
+    "ask_only": [
+     "uncertainty_ask",
+     {
+      "threshold": 0.5
+     },
+     "stage_decay"
+    ],
+    "carma": [
+     "cost_aware",
+     {
+      "probe_k": 3,
+      "ask_budget": 10
+     },
+     "stage_decay"
+    ],
+    "carma_no_hygiene": [
+     "cost_aware",
+     {
+      "probe_k": 3,
+      "ask_budget": 10
+     },
+     "none"
+    ],
+    "gain_threshold": [
+     "gain_threshold",
+     {
+      "gain_threshold": 0.5,
+      "ask_threshold": 0.5,
+      "probe_k": 3,
+      "ask_budget": 10
+     },
+     "stage_decay"
+    ]
+   }
+  },
+  "eval": {
+   "seed_sets": [
+    1000,
+    1020,
+    1040
+   ],
+   "episodes_per_set": 20,
+   "max_steps": 500,
+   "rng_seed": 0
+  }
+ },
+ "box": {
+  "advice": "keep out of box B: x 0.238 to 0.288, y 0.694 to 0.744, z 0.119 to 0.169 m",
+  "box": {
+   "hi": [
+    0.28823288679122927,
+    0.7442187905311585,
+    0.16914185285568237
+   ],
+   "lo": [
+    0.23823288679122925,
+    0.6942187905311584,
+    0.11914185285568238
+   ],
+   "name": "B"
+  },
+  "demos": 25,
+  "expert_entered_projected": 18,
+  "expert_entered_unprojected": 29,
+  "expert_success_free": 0.95,
+  "expert_success_with_box": 0.95,
+  "normal": [
+   0.6720058365704066,
+   0.7405458497725228,
+   0.0
+  ],
+  "offset_m": 0.0,
+  "path_point_m": [
+   0.26323288679122925,
+   0.7192187905311584,
+   0.14414185285568237
+  ],
+  "seeds": 60,
+  "tried": [
+   {
+    "expert_entered_projected": 18,
+    "expert_entered_unprojected": 29,
+    "expert_success": 0.95,
+    "offset_m": 0.0
+   }
+  ]
+ },
+ "calibration": {
+  "intercept": -0.9365073252157361,
+  "slope": 26.486980510915117
+ },
+ "control_period_s": 0.0125,
+ "action_scale": 0.01,
+ "recovery_s": 36.25,
+ "operator_s_mean": 8.666296541399669,
+ "fixed_resets": 33,
+ "rows": [
+  {
+   "lab": "obuda",
+   "setting": "simulation",
+   "task": "door-open-v3",
+   "model": "smolvla",
+   "n_demos": 25,
+   "train_seed": 1000,
+   "eval_seed": 1020,
+   "successes": 13,
+   "episodes": 20,
+   "success_rate": 0.65,
+   "train_wall_s": 18146.9,
+   "eval_wall_s": 91.0,
+   "protocol_hash": "3fd5ec897dd8",
+   "smoke": false,
+   "condition": "carma",
+   "asks": 38,
+   "retrieves": 22,
+   "zone_violations": 4,
+   "robot_s": 34.125,
+   "operator_s": 358.15751162567875,
+   "time_cost_s": 537.2825116256787,
+   "episode_success": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   "episode_violation": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "reset_seeds": [
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039
+   ]
+  }
+ ],
+ "episodes": [
+  {
+   "seed": 1020,
+   "success": true,
+   "violated": false,
+   "steps": 73,
+   "asks": 2,
+   "retrieves": 0,
+   "robot_s": 0.9125000000000001,
+   "operator_s": 10.939926065480705,
+   "time_cost_s": 11.852426065480705,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5903171493176685,
+     "spread": 0.049148068536056966,
+     "costs": {
+      "act": 21.398996662765484,
+      "retrieve": 21.518996662765485,
+      "ask": 9.736246374537945
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 6.352202765364028,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.1620604799203009,
+      0.5211256255993318,
+      0.16403602629792835
+     ],
+     "choice": "ask",
+     "uncertainty": 0.4042225080946242,
+     "spread": 0.020712272292352223,
+     "costs": {
+      "act": 14.653065918430126,
+      "retrieve": 14.773065918430126,
+      "ask": 9.398949837321176
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 4.587723300116678,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1021,
+   "success": false,
+   "violated": false,
+   "steps": 500,
+   "asks": 3,
+   "retrieves": 7,
+   "robot_s": 6.25,
+   "operator_s": 32.726600138762386,
+   "time_cost_s": 38.976600138762386,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5361971178069151,
+     "spread": 0.04083325150005281,
+     "costs": {
+      "act": 19.437145520500675,
+      "retrieve": 19.557145520500676,
+      "ask": 9.638153817424703
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 11.872931778406372,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.12126967285990664,
+      0.6508034238307204,
+      0.1742613822694385
+     ],
+     "choice": "ask",
+     "uncertainty": 0.38435223103080973,
+     "spread": 0.01757058450349008,
+     "costs": {
+      "act": 13.932768374866853,
+      "retrieve": 14.052768374866853,
+      "ask": 9.362934960143011
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 12.796083122443653,
+     "constrained": false
+    },
+    {
+     "step": 100,
+     "hand": [
+      0.10560147968776504,
+      0.6159102016812776,
+      0.14211266055859917
+     ],
+     "choice": "ask",
+     "uncertainty": 0.44267506203862483,
+     "spread": 0.026661962852473728,
+     "costs": {
+      "act": 16.04697099890015,
+      "retrieve": 10.221526369470615,
+      "ask": 9.468645091344678
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 8.05758523791236,
+     "constrained": false
+    },
+    {
+     "step": 150,
+     "hand": [
+      0.1057961171426892,
+      0.6165654657916676,
+      0.15434657524886486
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.49536113596410175,
+     "spread": 0.03465669996894295,
+     "costs": {
+      "act": 18.001104681109254,
+      "retrieve": 7.394270924190517,
+      "ask": 9.566351775455132
+     },
+     "retrieved": [
+      "e000004"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 200,
+     "hand": [
+      0.10760353186439187,
+      0.6153574632025669,
+      0.17733515933351857
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.38712030389392205,
+     "spread": 0.018011648030373355,
+     "costs": {
+      "act": 17.748552313274864,
+      "retrieve": 7.440598352986163,
+      "ask": 9.553724157063414
+     },
+     "retrieved": [
+      "e000004"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 250,
+     "hand": [
+      0.1055130713482237,
+      0.6158236075338619,
+      0.1550924842152367
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.44122209833822523,
+     "spread": 0.026439541396819633,
+     "costs": {
+      "act": 18.10256993289093,
+      "retrieve": 7.374469358815122,
+      "ask": 9.571425038044216
+     },
+     "retrieved": [
+      "e000004"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 300,
+     "hand": [
+      0.1064760908676133,
+      0.6154723852889972,
+      0.12988625106342788
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.38835719517893247,
+     "spread": 0.018208356645473996,
+     "costs": {
+      "act": 17.947724165351097,
+      "retrieve": 7.404414834078456,
+      "ask": 9.563682749667224
+     },
+     "retrieved": [
+      "e000004"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 350,
+     "hand": [
+      0.10585046080240602,
+      0.6167398972199806,
+      0.1540751107107069
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.383020593437057,
+     "spread": 0.017357978381097195,
+     "costs": {
+      "act": 17.96799247834857,
+      "retrieve": 7.400585459248186,
+      "ask": 9.564696165317098
+     },
+     "retrieved": [
+      "e000004"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 400,
+     "hand": [
+      0.10622040912350647,
+      0.6157130960788838,
+      0.16572998984083342
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.4312197331578572,
+     "spread": 0.02490396825601629,
+     "costs": {
+      "act": 18.00726779812065,
+      "retrieve": 7.393087597737767,
+      "ask": 9.566659931305702
+     },
+     "retrieved": [
+      "e000004"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 450,
+     "hand": [
+      0.10602146458402545,
+      0.6155589295097209,
+      0.13367497717006294
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.42089165920275606,
+     "spread": 0.023309308767832625,
+     "costs": {
+      "act": 18.02576178462731,
+      "retrieve": 7.389521632920926,
+      "ask": 9.567584630631035
+     },
+     "retrieved": [
+      "e000004"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1022,
+   "success": true,
+   "violated": false,
+   "steps": 83,
+   "asks": 2,
+   "retrieves": 0,
+   "robot_s": 1.0375,
+   "operator_s": 14.976319454819778,
+   "time_cost_s": 16.013819454819778,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5349803517492786,
+     "spread": 0.0406485626511514,
+     "costs": {
+      "act": 19.39303775091135,
+      "retrieve": 19.51303775091135,
+      "ask": 9.635948428945238
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 11.90532829761837,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.14870921961546624,
+      0.5870456404269488,
+      0.20838966037587886
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5325555122840128,
+     "spread": 0.04028069060276963,
+     "costs": {
+      "act": 19.30513732029546,
+      "retrieve": 19.425137320295462,
+      "ask": 9.631553407414444
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 3.070991157201408,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1023,
+   "success": true,
+   "violated": false,
+   "steps": 83,
+   "asks": 2,
+   "retrieves": 0,
+   "robot_s": 1.0375,
+   "operator_s": 23.53565672926489,
+   "time_cost_s": 24.57315672926489,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5169577238990936,
+     "spread": 0.03791916734449967,
+     "costs": {
+      "act": 18.73971749134214,
+      "retrieve": 18.859717491342142,
+      "ask": 9.603282415966778
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 9.982695280506041,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.2027094684119789,
+      0.6491715672850051,
+      0.1917735018026896
+     ],
+     "choice": "ask",
+     "uncertainty": 0.4705165723893774,
+     "spread": 0.03089958252694911,
+     "costs": {
+      "act": 17.05622574911493,
+      "retrieve": 17.17622574911493,
+      "ask": 9.519107828855416
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 13.552961448758849,
+     "constrained": true
+    }
+   ]
+  },
+  {
+   "seed": 1024,
+   "success": true,
+   "violated": false,
+   "steps": 79,
+   "asks": 1,
+   "retrieves": 1,
+   "robot_s": 0.9875,
+   "operator_s": 9.524967482699289,
+   "time_cost_s": 10.51246748269929,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.6048464341215833,
+     "spread": 0.051429322373819614,
+     "costs": {
+      "act": 21.925683236907396,
+      "retrieve": 22.045683236907397,
+      "ask": 9.762580703245039
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 9.524967482699289,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.22520544045101143,
+      0.6492556132149117,
+      0.17161793719961294
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.4006184610323371,
+     "spread": 0.020146444227553958,
+     "costs": {
+      "act": 18.125,
+      "retrieve": 7.37,
+      "ask": 9.572546541399669
+     },
+     "retrieved": [
+      "e000010"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": true
+    }
+   ]
+  },
+  {
+   "seed": 1025,
+   "success": true,
+   "violated": false,
+   "steps": 92,
+   "asks": 2,
+   "retrieves": 0,
+   "robot_s": 1.1500000000000001,
+   "operator_s": 8.805951878393588,
+   "time_cost_s": 9.955951878393588,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.6762527190420924,
+     "spread": 0.06316729689330373,
+     "costs": {
+      "act": 24.51416106527585,
+      "retrieve": 9.92566442611034,
+      "ask": 9.892004594663463
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 3.8077549296223467,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.24529257763580087,
+      0.5683337980065983,
+      0.13505437326037167
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5364937641035794,
+     "spread": 0.040878288283375336,
+     "costs": {
+      "act": 19.447898948754755,
+      "retrieve": 19.567898948754756,
+      "ask": 9.638691488837408
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 4.99819694877124,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1026,
+   "success": false,
+   "violated": false,
+   "steps": 500,
+   "asks": 8,
+   "retrieves": 2,
+   "robot_s": 6.25,
+   "operator_s": 79.46051782748656,
+   "time_cost_s": 85.71051782748656,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.6109330937727367,
+     "spread": 0.05239341837099447,
+     "costs": {
+      "act": 22.146324649261707,
+      "retrieve": 8.978529859704683,
+      "ask": 9.773612773862755
+     },
+     "retrieved": [
+      "e000011"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.11969314173643512,
+      0.6147577802939469,
+      0.2097382180494494
+     ],
+     "choice": "ask",
+     "uncertainty": 0.7289196125828312,
+     "spread": 0.07270195899137995,
+     "costs": {
+      "act": 26.42333595612763,
+      "retrieve": 26.54333595612763,
+      "ask": 9.987463339206052
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 8.04667166136145,
+     "constrained": false
+    },
+    {
+     "step": 100,
+     "hand": [
+      -0.05172261063173683,
+      0.3933700188733327,
+      0.23596696899452235
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5199069492480969,
+     "spread": 0.03836515965868483,
+     "costs": {
+      "act": 18.84662691024351,
+      "retrieve": 18.966626910243512,
+      "ask": 9.608627886911846
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 12.737271421351977,
+     "constrained": false
+    },
+    {
+     "step": 150,
+     "hand": [
+      -0.27336848852726797,
+      0.407480605204902,
+      0.055036943251049755
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5653770173703426,
+     "spread": 0.0452871995744813,
+     "costs": {
+      "act": 20.49491687967492,
+      "retrieve": 20.614916879674922,
+      "ask": 9.691042385383415
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 9.153893539503397,
+     "constrained": false
+    },
+    {
+     "step": 200,
+     "hand": [
+      -0.49443298090976456,
+      0.4398333540046511,
+      0.08607539097792864
+     ],
+     "choice": "ask",
+     "uncertainty": 0.7529660279630452,
+     "spread": 0.07743432928431379,
+     "costs": {
+      "act": 27.29501851366039,
+      "retrieve": 27.415018513660392,
+      "ask": 10.03104746708269
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 8.768955263394364,
+     "constrained": false
+    },
+    {
+     "step": 250,
+     "hand": [
+      -0.4972398523669104,
+      0.4136222469272255,
+      0.20382425043350655
+     ],
+     "choice": "ask",
+     "uncertainty": 0.6350392619711428,
+     "spread": 0.05626931958915263,
+     "costs": {
+      "act": 23.020173246453925,
+      "retrieve": 12.969073672986429,
+      "ask": 9.817305203722366
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": true,
+     "operator_latency_s": 13.794156984239125,
+     "constrained": false
+    },
+    {
+     "step": 300,
+     "hand": [
+      -0.49970330223786974,
+      0.401721119375417,
+      0.1668518924961117
+     ],
+     "choice": "ask",
+     "uncertainty": 0.6531107713850686,
+     "spread": 0.05924603489461325,
+     "costs": {
+      "act": 23.675265462708737,
+      "retrieve": 15.055528461723876,
+      "ask": 9.850059814535108
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 7.8734385206667925,
+     "constrained": false
+    },
+    {
+     "step": 350,
+     "hand": [
+      -0.4993260282354071,
+      0.40291444801449283,
+      0.1929893717652909
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.650575112626467,
+     "spread": 0.05882420085117707,
+     "costs": {
+      "act": 23.58334783270943,
+      "retrieve": 9.730433087096063,
+      "ask": 9.845463933035141
+     },
+     "retrieved": [
+      "e000017",
+      "e000016"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 400,
+     "hand": [
+      -0.4988070146284388,
+      0.40253216901636085,
+      0.20844440142676102
+     ],
+     "choice": "ask",
+     "uncertainty": 0.6772510489532387,
+     "spread": 0.06333959337711853,
+     "costs": {
+      "act": 24.550350524554904,
+      "retrieve": 10.11819506572698,
+      "ask": 9.893814067627416
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 9.813995660972601,
+     "constrained": false
+    },
+    {
+     "step": 450,
+     "hand": [
+      -0.5002610603363564,
+      0.4014190270378286,
+      0.1335405753454602
+     ],
+     "choice": "ask",
+     "uncertainty": 0.7446526606731316,
+     "spread": 0.07576554350683859,
+     "costs": {
+      "act": 26.99365894940102,
+      "retrieve": 11.020198266743245,
+      "ask": 10.015979488869721
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 9.272134775996847,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1027,
+   "success": true,
+   "violated": false,
+   "steps": 74,
+   "asks": 2,
+   "retrieves": 0,
+   "robot_s": 0.925,
+   "operator_s": 18.719475234423925,
+   "time_cost_s": 19.644475234423926,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5144051098536573,
+     "spread": 0.03753329732591354,
+     "costs": {
+      "act": 18.647185232195078,
+      "retrieve": 18.76718523219508,
+      "ask": 9.598655803009423
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 9.438058215093603,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.08090787284105541,
+      0.5884936687288729,
+      0.15850194710202867
+     ],
+     "choice": "ask",
+     "uncertainty": 0.4760796464231745,
+     "spread": 0.03174211623497115,
+     "costs": {
+      "act": 17.257887182840076,
+      "retrieve": 15.03825926613347,
+      "ask": 9.529190900541673
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 9.28141701933032,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1028,
+   "success": true,
+   "violated": false,
+   "steps": 74,
+   "asks": 1,
+   "retrieves": 1,
+   "robot_s": 0.925,
+   "operator_s": 9.45978029486223,
+   "time_cost_s": 10.38478029486223,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.49668790450631484,
+     "spread": 0.03485707814358724,
+     "costs": {
+      "act": 18.125,
+      "retrieve": 7.37,
+      "ask": 9.572546541399669
+     },
+     "retrieved": [
+      "e000020",
+      "e000021"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.11276424071384882,
+      0.5989761875364694,
+      0.14859754575773837
+     ],
+     "choice": "ask",
+     "uncertainty": 0.452062246227674,
+     "spread": 0.028095520954649036,
+     "costs": {
+      "act": 16.387256425753183,
+      "retrieve": 9.972351238860668,
+      "ask": 9.48565936268733
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 9.45978029486223,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1029,
+   "success": true,
+   "violated": false,
+   "steps": 94,
+   "asks": 2,
+   "retrieves": 0,
+   "robot_s": 1.175,
+   "operator_s": 30.607133506338755,
+   "time_cost_s": 31.782133506338756,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.6579621512098482,
+     "spread": 0.06005717916231159,
+     "costs": {
+      "act": 23.851127981357,
+      "retrieve": 20.737663520793667,
+      "ask": 9.85885294046752
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": true,
+     "operator_latency_s": 21.601895531900446,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.1282230098729278,
+      0.5832975400684886,
+      0.2071982831518971
+     ],
+     "choice": "ask",
+     "uncertainty": 0.8066189714335753,
+     "spread": 0.08927768277419501,
+     "costs": {
+      "act": 29.239937714467104,
+      "retrieve": 15.67880958342645,
+      "ask": 10.128293427123026
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 9.00523797443831,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1030,
+   "success": true,
+   "violated": false,
+   "steps": 89,
+   "asks": 2,
+   "retrieves": 0,
+   "robot_s": 1.1125,
+   "operator_s": 17.447482957529076,
+   "time_cost_s": 18.559982957529076,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5057561423754847,
+     "spread": 0.03622658730664319,
+     "costs": {
+      "act": 18.33366016111132,
+      "retrieve": 18.453660161111323,
+      "ask": 9.582979549455235
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 9.868774300760393,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.14889236399320613,
+      0.6389277035727697,
+      0.2099333801084009
+     ],
+     "choice": "ask",
+     "uncertainty": 0.47763550039220193,
+     "spread": 0.031977582181344014,
+     "costs": {
+      "act": 17.31428688921732,
+      "retrieve": 12.641448450908925,
+      "ask": 9.532010885860537
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 7.578708656768683,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1031,
+   "success": true,
+   "violated": false,
+   "steps": 81,
+   "asks": 2,
+   "retrieves": 0,
+   "robot_s": 1.0125,
+   "operator_s": 23.471648141419468,
+   "time_cost_s": 24.484148141419467,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.6085914314047749,
+     "spread": 0.05202188055861248,
+     "costs": {
+      "act": 22.06143938842309,
+      "retrieve": 22.18143938842309,
+      "ask": 9.769368510820824
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 9.029222841220635,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.15918195230486107,
+      0.5604958003285969,
+      0.2075932275934102
+     ],
+     "choice": "ask",
+     "uncertainty": 0.4963520125686519,
+     "spread": 0.03480635009287882,
+     "costs": {
+      "act": 17.99276045561363,
+      "retrieve": 13.826217223226655,
+      "ask": 9.56593456418035
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 14.442425300198833,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1032,
+   "success": false,
+   "violated": true,
+   "steps": 33,
+   "asks": 1,
+   "retrieves": 0,
+   "robot_s": 0.41250000000000003,
+   "operator_s": 8.164588718706785,
+   "time_cost_s": 44.82708871870678,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5277086212337811,
+     "spread": 0.039546050914619435,
+     "costs": {
+      "act": 19.129437519724565,
+      "retrieve": 19.249437519724566,
+      "ask": 9.622768417385899
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 8.164588718706785,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1033,
+   "success": true,
+   "violated": false,
+   "steps": 88,
+   "asks": 1,
+   "retrieves": 1,
+   "robot_s": 1.1,
+   "operator_s": 9.833235011659307,
+   "time_cost_s": 10.933235011659306,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.4946857547395798,
+     "spread": 0.03455469540260922,
+     "costs": {
+      "act": 18.125,
+      "retrieve": 7.37,
+      "ask": 9.572546541399669
+     },
+     "retrieved": [
+      "e000028"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.143259910757685,
+      0.6064705353944383,
+      0.20751193850709748
+     ],
+     "choice": "ask",
+     "uncertainty": 0.574919515196112,
+     "spread": 0.04675726835413872,
+     "costs": {
+      "act": 20.84083242585906,
+      "retrieve": 12.383126374166565,
+      "ask": 9.708338162692623
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 9.833235011659307,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1034,
+   "success": false,
+   "violated": true,
+   "steps": 44,
+   "asks": 1,
+   "retrieves": 0,
+   "robot_s": 0.55,
+   "operator_s": 7.274346787983292,
+   "time_cost_s": 44.074346787983295,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5480232896527211,
+     "spread": 0.04263205681135486,
+     "costs": {
+      "act": 19.865844249911138,
+      "retrieve": 19.98584424991114,
+      "ask": 9.659588753895227
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 7.274346787983292,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1035,
+   "success": false,
+   "violated": true,
+   "steps": 35,
+   "asks": 0,
+   "retrieves": 1,
+   "robot_s": 0.4375,
+   "operator_s": 0.0,
+   "time_cost_s": 36.6875,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.5144916858554319,
+     "spread": 0.037546382751861895,
+     "costs": {
+      "act": 18.650323612259406,
+      "retrieve": 7.580129444903763,
+      "ask": 9.59881272201264
+     },
+     "retrieved": [
+      "e000030"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1036,
+   "success": false,
+   "violated": false,
+   "steps": 500,
+   "asks": 2,
+   "retrieves": 8,
+   "robot_s": 6.25,
+   "operator_s": 20.51087180421562,
+   "time_cost_s": 26.76087180421562,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.547056226749033,
+     "spread": 0.04248468095872319,
+     "costs": {
+      "act": 19.830788219652444,
+      "retrieve": 8.052315287860978,
+      "ask": 9.657835952382293
+     },
+     "retrieved": [
+      "e000030"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.1088698769582508,
+      0.6502573754152027,
+      0.15746907071905186
+     ],
+     "choice": "ask",
+     "uncertainty": 0.36100531608121755,
+     "spread": 0.013799378691327984,
+     "costs": {
+      "act": 13.086442707944137,
+      "retrieve": 9.392701038599187,
+      "ask": 9.320618676796876
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 4.976751684767326,
+     "constrained": false
+    },
+    {
+     "step": 100,
+     "hand": [
+      0.09813998986766627,
+      0.6237448282004254,
+      0.1364058908608499
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.4264462218572501,
+     "spread": 0.02416817153456592,
+     "costs": {
+      "act": 15.458675542325317,
+      "retrieve": 8.956317799791211,
+      "ask": 9.439230318515936
+     },
+     "retrieved": [
+      "e000031",
+      "e000022"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 150,
+     "hand": [
+      0.0978502250589417,
+      0.6240102237299202,
+      0.1598360826508285
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.3607059535393926,
+     "spread": 0.013750374574252539,
+     "costs": {
+      "act": 13.075590815802983,
+      "retrieve": 7.583539780603167,
+      "ask": 9.320076082189818
+     },
+     "retrieved": [
+      "e000031",
+      "e000022"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 200,
+     "hand": [
+      0.09801669856600906,
+      0.6230252386322687,
+      0.13135425598078354
+     ],
+     "choice": "ask",
+     "uncertainty": 0.45795515842021844,
+     "spread": 0.02899272966510237,
+     "costs": {
+      "act": 16.60087449273292,
+      "retrieve": 9.5702892987563,
+      "ask": 9.496340266036317
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 15.534120119448295,
+     "constrained": false
+    },
+    {
+     "step": 250,
+     "hand": [
+      0.0989448585248781,
+      0.6233307802782353,
+      0.12761030000728396
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.3930527994715618,
+     "spread": 0.018953065438345146,
+     "costs": {
+      "act": 17.94789021918247,
+      "retrieve": 7.404383571353756,
+      "ask": 9.563691052358793
+     },
+     "retrieved": [
+      "e000032",
+      "e000022"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 300,
+     "hand": [
+      0.09791349612888472,
+      0.6246164476298804,
+      0.15426682504409883
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.3807310876608715,
+     "spread": 0.0169917834036797,
+     "costs": {
+      "act": 17.835987408147048,
+      "retrieve": 7.425037444331984,
+      "ask": 9.558095911807023
+     },
+     "retrieved": [
+      "e000032",
+      "e000022"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 350,
+     "hand": [
+      0.09888578457934788,
+      0.6231030920223342,
+      0.17183280702304926
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.387643598827427,
+     "spread": 0.0180948981676935,
+     "costs": {
+      "act": 17.9668473891761,
+      "retrieve": 7.400802530496573,
+      "ask": 9.564638910858475
+     },
+     "retrieved": [
+      "e000032",
+      "e000022"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 400,
+     "hand": [
+      0.0975481413814255,
+      0.6233417684743603,
+      0.13831954649417366
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.48262862487482056,
+     "spread": 0.03273283062219186,
+     "costs": {
+      "act": 18.022511662830045,
+      "retrieve": 7.390149953472418,
+      "ask": 9.567422124541173
+     },
+     "retrieved": [
+      "e000032",
+      "e000022"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    },
+    {
+     "step": 450,
+     "hand": [
+      0.09865453096863058,
+      0.6237014565131995,
+      0.13196970696086613
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.39779053538263953,
+     "spread": 0.019701285545838023,
+     "costs": {
+      "act": 17.956515397389683,
+      "retrieve": 7.402757210906061,
+      "ask": 9.564122311269154
+     },
+     "retrieved": [
+      "e000032",
+      "e000022"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1037,
+   "success": true,
+   "violated": false,
+   "steps": 74,
+   "asks": 2,
+   "retrieves": 0,
+   "robot_s": 0.925,
+   "operator_s": 17.288490479167688,
+   "time_cost_s": 18.21349047916769,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5502510719308725,
+     "spread": 0.04297177263357785,
+     "costs": {
+      "act": 19.946601357494128,
+      "retrieve": 20.06660135749413,
+      "ask": 9.663626609274376
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 8.75362582327237,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.1420163390917114,
+      0.576732763252637,
+      0.1464995588002654
+     ],
+     "choice": "ask",
+     "uncertainty": 0.40755864916589385,
+     "spread": 0.021234594462981038,
+     "costs": {
+      "act": 14.774001032263651,
+      "retrieve": 11.691004917468103,
+      "ask": 9.404996593012852
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 8.534864655895317,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1038,
+   "success": true,
+   "violated": false,
+   "steps": 100,
+   "asks": 2,
+   "retrieves": 0,
+   "robot_s": 1.25,
+   "operator_s": 15.410519112465405,
+   "time_cost_s": 16.660519112465405,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5088721895472516,
+     "spread": 0.03669726748984616,
+     "costs": {
+      "act": 18.44661687108787,
+      "retrieve": 18.56661687108787,
+      "ask": 9.588627384954064
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": false,
+     "operator_latency_s": 8.211498927168027,
+     "constrained": false
+    },
+    {
+     "step": 50,
+     "hand": [
+      0.09353332451482649,
+      0.5891140175062454,
+      0.20916368329558876
+     ],
+     "choice": "ask",
+     "uncertainty": 0.5728753860096629,
+     "spread": 0.046441674793904576,
+     "costs": {
+      "act": 20.76673274285028,
+      "retrieve": 12.688812733897635,
+      "ask": 9.704633178542185
+     },
+     "retrieved": [],
+     "asked": true,
+     "refused": true,
+     "operator_latency_s": 7.199020185297379,
+     "constrained": false
+    }
+   ]
+  },
+  {
+   "seed": 1039,
+   "success": false,
+   "violated": true,
+   "steps": 34,
+   "asks": 0,
+   "retrieves": 1,
+   "robot_s": 0.42500000000000004,
+   "operator_s": 0.0,
+   "time_cost_s": 36.675,
+   "decisions": [
+    {
+     "step": 0,
+     "hand": [
+      0.004584200424389306,
+      0.601388113625989,
+      0.19514345491770427
+     ],
+     "choice": "retrieve",
+     "uncertainty": 0.5329938981705358,
+     "spread": 0.040347180275639084,
+     "costs": {
+      "act": 19.321028808681923,
+      "retrieve": 7.84841152347277,
+      "ask": 9.632347981833766
+     },
+     "retrieved": [
+      "e000035"
+     ],
+     "asked": false,
+     "refused": false,
+     "operator_latency_s": 0.0,
+     "constrained": false
+    }
+   ]
+  }
+ ],
+ "software": {
+  "lerobot": "0.6.1",
+  "torch": "2.10.0+cu128",
+  "torchvision": "0.25.0+cu128",
+  "transformers": "5.5.4",
+  "metaworld": "3.0.0",
+  "mujoco": "3.3.0",
+  "gymnasium": "1.4.0",
+  "numpy": "2.2.6"
+ },
+ "commit": "9a24404faf4104f17e55e396e309e23ccfe37db5",
+ "dirty": false
+}
